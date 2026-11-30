@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "monochrome-monitor",
+    "name": {
+      "zh": "单色显示器",
+      "en": "Monochrome Monitor"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1981 年代 Apple II 配套的绿/琥珀荧光单色显示器，以阴极射线管呈现高锐度单色文字与图形画面，是办公与计算外设「显示器」分支的代表展品。",
+    "intro": {
+      "zh": "单色显示器是 Apple II 时代最典型的显示外设之一，采用阴极射线管，以绿色或琥珀色荧光呈现清晰锐利的单色文字与图形。它省去彩色显像管的荫罩与三色荧光粉，换来更高的文字锐度与长时间使用的舒适性，是文字处理、编程与办公场景的得力伴侣。",
+      "en": "The monochrome monitor was one of the most iconic display peripherals of the Apple II era, using a cathode-ray tube to render crisp, sharp single-color text and graphics in green or amber phosphor for word processing, programming, and office work."
+    },
+    "category": "display",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Computer monitor",
+        "url": "https://en.wikipedia.org/wiki/Computer_monitor",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Apple II",
+        "url": "https://en.wikipedia.org/wiki/Apple_II",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ],
+    "era": 1981,
+    "manufacturer": "IBM/Apple"
+  },
+  "assemblies": [
+    {
+      "id": "chassis",
+      "name": "机箱",
+      "role": {
+        "zh": "机箱在整机中作为显示器后部壳体，容纳单色显像管尾颈与视频放大、电源等内部电路，是整机的主体承重件，并作为其余部件的装配根节点。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["tube", "bezel", "control_panel", "base"],
+      "components": ["video_amp", "power_board"],
+      "annotations": ["chassis_role", "tube_connector_role", "signal_path_flow", "video_connector_flow", "apple_ii_flow", "power_on_anim"],
+      "mesh_ref": "assemblies/chassis.gltf"
+    },
+    {
+      "id": "tube",
+      "name": "单色显像管",
+      "role": {
+        "zh": "单色显像管在整机中把视频信号还原为绿色或琥珀单色画面，电子枪发射电子束逐行扫描屏面，激发荧光粉发光成像，是整机最核心的显示器件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": ["crt_tube"],
+      "annotations": ["tube_role", "screen_role", "glass_role", "electron_gun_role", "monochrome_display_flow", "phosphor_flow", "electron_beam_flow", "text_display_flow", "eye_comfort_flow"],
+      "mesh_ref": "assemblies/tube.gltf"
+    },
+    {
+      "id": "bezel",
+      "name": "前边框",
+      "role": {
+        "zh": "前边框在整机中包覆单色显像管前缘并开有屏幕窗口，浅米黄塑料材质，是整机前面板的外观件，固定并保护显像管前屏面。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["bezel_role", "bezel_window_role"],
+      "mesh_ref": "assemblies/bezel.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中提供亮度、对比度旋钮与电源开关，位于前框下方，是用户与单色显示器交互的主要操作区。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role", "knob_role", "power_switch_role", "brightness_flow", "contrast_flow", "knob_turn_flow", "knob_adjust_anim"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "base",
+      "name": "底座",
+      "role": {
+        "zh": "底座在整机中支撑整机重量并含俯仰调节结构，是整机的底部支架，允许用户调节屏幕俯仰角度以获得舒适观看。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["base_role", "base_hinge_role", "tilt_flow"],
+      "mesh_ref": "assemblies/base.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "crt_tube",
+      "name": "显像管",
+      "type": "mechanism",
+      "role": {
+        "zh": "显像管组件在整机中作为单色阴极射线显像管，电子枪发射电子束激发绿色或琥珀荧光粉，把视频信号还原为单色画面，是整机的显示核心。"
+      },
+      "assembly": "tube",
+      "annotations": ["crt_tube_role"]
+    },
+    {
+      "id": "video_amp",
+      "name": "视频放大电路",
+      "type": "ic",
+      "role": {
+        "zh": "视频放大电路在整机中接收并放大来自主机视频接口的信号，驱动显像管阴极，使电子束强度随画面明暗变化，是整机图像通路的驱动电路。"
+      },
+      "assembly": "chassis",
+      "annotations": ["video_amp_role"]
+    },
+    {
+      "id": "power_board",
+      "name": "电源板",
+      "type": "ic",
+      "role": {
+        "zh": "电源板在整机中把交流电转换为显像管与视频电路所需的各组电压，为整机供电，是整机的电源核心部件。"
+      },
+      "assembly": "chassis",
+      "annotations": ["power_board_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "单色显示器（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "crt_display_0",
+        "surface": "crt_display",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "power": {
+        "map": "keyboard",
+        "key": "KEY_P"
+      },
+      "brightness_up": {
+        "map": "keyboard",
+        "key": "KEY_U"
+      },
+      "brightness_down": {
+        "map": "keyboard",
+        "key": "KEY_D"
+      }
+    }
+  }
+}

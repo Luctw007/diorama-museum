@@ -1,0 +1,244 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "cps1",
+    "name": {
+      "zh": "Capcom CPS-1 基板",
+      "en": "Capcom CPS-1 Arcade Board"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "era": 1988,
+    "manufacturer": "Capcom",
+    "category": "game-console",
+    "description": "1988 年 Capcom 推出的 CPS-1 街机基板，以 68000 主 CPU 与 Z80 音源驱动，是《街头霸王 II》等街机黄金年代名作的诞生平台。",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "intro": {
+      "zh": "CPS-1（Capcom Play System 1）是 Capcom 于 1988 年推出的街机基板体系，以 Motorola 68000 主 CPU 配 Z80 音源，采用主板加可更换 ROM 板的结构。它最著名的身份是《街头霸王 II》的诞生平台，1991 年街霸 II 引爆全球街机厅，开启了街机格斗游戏的黄金年代，是街机史上最重要的基板之一。",
+      "en": "The CPS-1 (Capcom Play System 1) is an arcade board system released by Capcom in 1988, pairing a Motorola 68000 main CPU with a Z80 sound processor and a main board plus swappable ROM board. Best known as the platform of Street Fighter II, which ignited arcades worldwide in 1991 and opened the golden age of arcade fighting games."
+    },
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: CP System",
+        "url": "https://en.wikipedia.org/wiki/CP_System",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Capcom",
+        "url": "https://en.wikipedia.org/wiki/Capcom",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/collections/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ]
+  },
+  "assemblies": [
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中作为 CPS-1 基板的核心载板，承载 68000 主 CPU、图形芯片、音源模块与 ROM 插槽，是整机运算与信号汇聚的平台。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["cpu", "graphics_chip", "sound_module", "rom_board"],
+      "components": ["m68000_cpu", "graphics_ic", "sound_ic"],
+      "annotations": [
+        "mainboard_role",
+        "cps1_platform_role",
+        "street_fighter_ii_role",
+        "cpu_sound_dual_role",
+        "capcom_badge_role",
+        "arcade_board_role",
+        "pcb_green_role",
+        "boot_flow",
+        "boot_anim",
+        "coin_flow",
+        "game_start_flow",
+        "sf2_six_button_flow",
+        "crt_output_flow",
+        "self_test_flow",
+        "power_flow"
+      ],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "cpu",
+      "name": "主 CPU",
+      "role": {
+        "zh": "主 CPU 在整机中执行游戏程序逻辑，是 CPS-1 基板的主运算核心，配合图形与音源芯片驱动整机运行。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["cpu_role"],
+      "mesh_ref": "assemblies/cpu.gltf"
+    },
+    {
+      "id": "graphics_chip",
+      "name": "图形芯片",
+      "role": {
+        "zh": "图形芯片在整机中负责精灵与卷轴图层的合成输出，是《街头霸王 II》细腻画面与流畅动画的硬件基础。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["graphics_chip_role", "graphics_flow"],
+      "mesh_ref": "assemblies/graphics_chip.gltf"
+    },
+    {
+      "id": "sound_module",
+      "name": "音源模块",
+      "role": {
+        "zh": "音源模块在整机中负责 FM 合成与 ADPCM 采样音效的生成，为《街头霸王 II》的角色语音与打击音效提供声音。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["sound_module_role", "sound_flow"],
+      "mesh_ref": "assemblies/sound_module.gltf"
+    },
+    {
+      "id": "rom_board",
+      "name": "ROM 板",
+      "role": {
+        "zh": "ROM 板在整机中承载游戏程序数据，通过插槽与主板连接，可插拔更换，是街机厅换游戏不停机的物理锚点。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "rom_board_role",
+        "rom_swap_role",
+        "rom_board_connector_role",
+        "rom_swap_flow",
+        "rom_board_insert_flow",
+        "rom_board_swap_anim"
+      ],
+      "mesh_ref": "assemblies/rom_board.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m68000_cpu",
+      "name": "Motorola 68000 CPU",
+      "type": "ic",
+      "role": {
+        "zh": "Motorola 68000 CPU 在整机中是 CPS-1 基板的主处理器，以 16/32 位架构执行游戏程序，是整机的逻辑核心。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["m68000_cpu_role", "cpu_sound_sync_flow"],
+      "part_no": "MC68000"
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {
+        "zh": "图形芯片在整机中处理精灵与图层合成，与 68000 协作生成《街头霸王 II》的画面，是 CPS-1 画质的核心来源。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {
+        "zh": "音源芯片在整机中配合 Z80 副处理器合成音乐与音效，是 CPS-1 基板街机音色的来源。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Capcom CPS-1 基板（静态展示）",
+    "media_hint": "cartridge",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "external_crt_0",
+        "surface": "external_crt",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "coin": {
+        "map": "keyboard",
+        "key": "KEY_C"
+      },
+      "joystick_up": {
+        "map": "keyboard",
+        "key": "KEY_UP"
+      },
+      "joystick_down": {
+        "map": "keyboard",
+        "key": "KEY_DOWN"
+      },
+      "joystick_left": {
+        "map": "keyboard",
+        "key": "KEY_LEFT"
+      },
+      "joystick_right": {
+        "map": "keyboard",
+        "key": "KEY_RIGHT"
+      },
+      "button_a": {
+        "map": "keyboard",
+        "key": "KEY_A"
+      },
+      "button_b": {
+        "map": "keyboard",
+        "key": "KEY_B"
+      },
+      "start": {
+        "map": "keyboard",
+        "key": "KEY_ENTER"
+      }
+    }
+  }
+}

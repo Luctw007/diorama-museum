@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "chassis_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "机箱在整机中作为显示器后部壳体，容纳单色显像管尾颈与视频放大、电源电路，是整机的主体承重件，并作为各子部件的装配根节点。",
+      "sources": []
+    },
+    {
+      "id": "tube_role",
+      "type": "role",
+      "target": "tube",
+      "text": "单色显像管在整机中把视频信号还原为绿色或琥珀单色画面，电子束逐行扫描屏面激发荧光粉发光，是整机最核心的显示器件。",
+      "sources": []
+    },
+    {
+      "id": "bezel_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "前边框在整机中包覆显像管前缘并开有屏幕窗口，浅米黄塑料材质，是整机前面板外观件，固定并保护显像管前屏面。",
+      "sources": []
+    },
+    {
+      "id": "control_panel_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "控制面板在整机中提供亮度、对比度旋钮与电源开关，位于前框下方，是用户与单色显示器交互的主要操作区。",
+      "sources": []
+    },
+    {
+      "id": "base_role",
+      "type": "role",
+      "target": "base",
+      "text": "底座在整机中支撑整机重量并含俯仰调节结构，是整机的底部支架，允许用户调节屏幕俯仰角度以获得舒适观看。",
+      "sources": []
+    },
+    {
+      "id": "crt_tube_role",
+      "type": "role",
+      "target": "crt_tube",
+      "text": "显像管组件在整机中作为单色阴极射线显像管，电子枪发射电子束激发绿色或琥珀荧光粉，把视频信号还原为单色画面，是整机的显示核心。",
+      "sources": []
+    },
+    {
+      "id": "video_amp_role",
+      "type": "role",
+      "target": "video_amp",
+      "text": "视频放大电路在整机中接收并放大来自主机视频接口的信号，驱动显像管阴极，使电子束强度随画面明暗变化，是整机图像通路的驱动电路。",
+      "sources": []
+    },
+    {
+      "id": "power_board_role",
+      "type": "role",
+      "target": "power_board",
+      "text": "电源板在整机中把交流电转换为显像管与视频电路所需的各组电压，为整机供电，是整机的电源核心部件。",
+      "sources": []
+    },
+    {
+      "id": "screen_role",
+      "type": "role",
+      "target": "tube",
+      "text": "屏面在整机中作为显像管前端的显示窗口，以四比三比例呈现单色画面，关机态呈偏绿深灰纯色，亮机时由电子束激发荧光粉发出绿色或琥珀光。",
+      "sources": []
+    },
+    {
+      "id": "glass_role",
+      "type": "role",
+      "target": "tube",
+      "text": "玻壳在整机中构成显像管的真空玻璃外壳，前部为屏面、后部收窄为管颈，内部维持高真空，保证电子束自由飞行到屏面。",
+      "sources": []
+    },
+    {
+      "id": "electron_gun_role",
+      "type": "role",
+      "target": "tube",
+      "text": "电子枪在整机中位于显像管管颈末端，发射并聚焦电子束，其束流强度受视频信号调制，是整机生成单色画面的电子源。",
+      "sources": []
+    },
+    {
+      "id": "knob_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "亮度与对比度旋钮在整机中供用户转动调节画面明暗与对比，位于控制面板上，是单色显示器最典型的交互部件。",
+      "sources": []
+    },
+    {
+      "id": "power_switch_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "电源开关在整机中控制整机通断电，位于前面板，由用户拨动或按压操作，是整机的电源入口。",
+      "sources": []
+    },
+    {
+      "id": "bezel_window_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "屏幕窗口在整机中作为前边框中央的开口，露出显像管屏面并限定可视区域，是整机显示画面的观察窗。",
+      "sources": []
+    },
+    {
+      "id": "base_hinge_role",
+      "type": "role",
+      "target": "base",
+      "text": "俯仰铰链在整机中连接底座与机箱，允许整机在竖直方向小幅俯仰，是整机调节观看角度的机械结构。",
+      "sources": []
+    },
+    {
+      "id": "tube_connector_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "视频接口座在整机中位于机箱后部，经线缆接收主机送来的复合视频信号，是整机与 Apple II 主机之间的信号入口。",
+      "sources": []
+    },
+    {
+      "id": "monochrome_display_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "单色荧光显像：电子枪发射的电子束在偏转磁场作用下逐行扫描，击中屏面荧光粉发出单色光，快速刷新形成完整画面。",
+      "sources": []
+    },
+    {
+      "id": "phosphor_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "荧光粉配色：单色显像管屏面涂布单一荧光粉，绿色荧光偏重文字锐度，琥珀荧光偏重护眼舒适，两种配色均用于文字办公场景。",
+      "sources": []
+    },
+    {
+      "id": "electron_beam_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "电子束扫描：电子枪发射的电子束经聚焦与偏转，从屏面左上角开始一行行扫过，逐点激发荧光粉，构成一帧单色画面。",
+      "sources": []
+    },
+    {
+      "id": "signal_path_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "视频信号通路：主机视频接口送出的复合视频信号进入机箱，经视频放大电路放大后驱动显像管阴极，完成信号到画面的转换。",
+      "sources": []
+    },
+    {
+      "id": "video_connector_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "接口接入：单色显示器经机箱后部视频接口座，以 RCA 复合视频（NTSC）信号接入 Apple II 主机，兼容绿色与琥珀单色监视器。",
+      "sources": []
+    },
+    {
+      "id": "brightness_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "亮度调节：转动亮度旋钮改变显像管栅极偏压，画面整体明暗随之变化，用户据此适应不同环境光照。",
+      "sources": []
+    },
+    {
+      "id": "contrast_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "对比度调节：转动对比度旋钮改变视频信号增益，画面黑白反差随之变化，文字边缘更清晰易读。",
+      "sources": []
+    },
+    {
+      "id": "knob_turn_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "旋钮调校：转动控制面板上的旋钮进行亮度与对比度调校，是单色显示器最直接的手动交互方式。",
+      "sources": []
+    },
+    {
+      "id": "text_display_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "文字处理显示：单色显示器以高锐度呈现文字，是 Apple II 时代文字处理、编程与电子表格场景的主力显示设备。",
+      "sources": []
+    },
+    {
+      "id": "apple_ii_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "Apple II 配套：单色显示器作为 Apple II 的显示外设，接收主板视频输出，构成完整的个人计算机桌面系统。",
+      "sources": []
+    },
+    {
+      "id": "eye_comfort_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "长时间使用舒适性：单色荧光屏相比彩色显像管更柔和，绿色与琥珀配色减少眩光，适合长时间盯屏的文字工作。",
+      "sources": []
+    },
+    {
+      "id": "tilt_flow",
+      "type": "flow",
+      "target": "base",
+      "text": "俯仰调节：用户通过底座俯仰铰链调整屏幕角度，获得正视屏幕的舒适观看姿态。",
+      "sources": []
+    },
+    {
+      "id": "knob_adjust_anim",
+      "type": "anim",
+      "target": "control_panel",
+      "text": "旋钮调节演示：转动控制面板亮度旋钮，屏面亮度随之从暗到亮变化，演示旋钮调节亮度原理；单次全程约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "power_on_anim",
+      "type": "anim",
+      "target": "chassis",
+      "text": "开机演示：按下电源开关，单色显像管屏面由暗渐亮并浮现绿色文字，演示开机成像过程；全程约 2 秒。",
+      "sources": []
+    }
+  ]
+}

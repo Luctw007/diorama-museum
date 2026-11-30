@@ -26,6 +26,8 @@ import slot_loader  # noqa: E402
 MEDIA_CLASSES = {"cartridge", "disk", "tape", "cd", "dvd", "card",
                  "firmware", "app_package"}
 BACKEND_TYPES = set(slot_loader.BACKEND_TYPE_MODULE)
+# TASK-326-D：第三批四台预留槽位探测（未建/未转正提示，不判 FAIL，rc 仍只由 SC-01 决定）。
+THIRD_BATCH_SLOTS = ("hercules-s370", "openmsx-msx2", "mini-vmac-macplus", "86box-pcxt")
 
 
 def check() -> int:
@@ -71,6 +73,17 @@ def check() -> int:
             hits.append("%s → %s（槽位未建立）" % (dev_id, ec))
     for h in hits:
         print("  [HINT] SC-02 " + h)
+    # TASK-326-D：第三批四台预留槽位探测（只提示不判 FAIL）。
+    for sid in THIRD_BATCH_SLOTS:
+        entry = slots.get(sid)
+        if entry is None:
+            print("  [INFO] 第三批槽位 %s：未建 manifest（预留方案态，321-A 维持暂停）" % sid)
+        elif not entry.get("module"):
+            print("  [INFO] 第三批槽位 %s：module=null 预留（未转正）" % sid)
+        elif not entry.get("binary_path"):
+            print("  [INFO] 第三批槽位 %s：已转正 dry-run（二进制未就位）" % sid)
+        else:
+            print("  [INFO] 第三批槽位 %s：live（二进制就位）" % sid)
     print("汇总：完工包 %d，声明 slot %d，SC-01 违规 %d"
           % (len(ready), declared, rc))
     return rc

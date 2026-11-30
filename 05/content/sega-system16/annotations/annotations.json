@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "mainboard_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "主板在整机中作为核心承载板，安装 68000 主 CPU、图形芯片、音源模块与 ROM 板，是 Sega System 16 基板的主体。",
+      "sources": []
+    },
+    {
+      "id": "cpu_role",
+      "type": "role",
+      "target": "cpu",
+      "text": "主 CPU 在整机中执行游戏程序与逻辑运算，是 Sega System 16 基板的运算核心。",
+      "sources": []
+    },
+    {
+      "id": "graphics_chip_role",
+      "type": "role",
+      "target": "graphics_chip",
+      "text": "图形芯片在整机中处理精灵、卷轴与调色板，生成街机画面，是 System 16 的图形核心。",
+      "sources": []
+    },
+    {
+      "id": "sound_module_role",
+      "type": "role",
+      "target": "sound_module",
+      "text": "音源模块在整机中生成 FM 音效与背景音乐，是 System 16 的声音核心。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "ROM 板在整机中存放游戏程序，插入主板槽位即可更换游戏，是换卡叙事的物理锚点。",
+      "sources": []
+    },
+    {
+      "id": "m68000_cpu_role",
+      "type": "role",
+      "target": "m68000_cpu",
+      "text": "Motorola 68000 处理器在整机中执行游戏程序，是 Sega System 16 基板的主运算核心。",
+      "sources": []
+    },
+    {
+      "id": "graphics_ic_role",
+      "type": "role",
+      "target": "graphics_ic",
+      "text": "图形芯片 IC 在整机中承担精灵与卷轴绘制，是 System 16 定制图形处理的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "sound_ic_role",
+      "type": "role",
+      "target": "sound_ic",
+      "text": "音源芯片 IC 在整机中负责 FM 合成与音效输出，是 System 16 声音系统的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "sys16_1985_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "1985 年诞生在整机中体现为 System 16 作为世嘉首批 16 位街机平台的历史地位，开启了世嘉街机 16 位时代。",
+      "sources": []
+    },
+    {
+      "id": "md_lineage_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "世嘉架构血脉在整机中体现为 System 16 的 68000 主 CPU 与图形思路直接孕育了 Mega Drive 家用机架构。",
+      "sources": []
+    },
+    {
+      "id": "rom_swap_design_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "ROM 板换卡设计在整机中是街机运营的关键，运营商拆换 ROM 板即可更换游戏，无需整机换代。",
+      "sources": []
+    },
+    {
+      "id": "fr4_pcb_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "FR-4 绿色 PCB 在整机中是基板的物理载体，玻纤环氧树脂板材承载各芯片走线，是街机基板的标准形态。",
+      "sources": []
+    },
+    {
+      "id": "dip_package_role",
+      "type": "role",
+      "target": "cpu",
+      "text": "DIP 双列直插封装在整机中体现为 68000 芯片的传统插装工艺，是 80 年代中期芯片封装的典型形态。",
+      "sources": []
+    },
+    {
+      "id": "arcade_crt_role",
+      "type": "role",
+      "target": "graphics_chip",
+      "text": "街机 CRT 输出在整机中体现为 System 16 生成的 RGB 画面投向框体显像管，是街机大屏体验的来源。",
+      "sources": []
+    },
+    {
+      "id": "cartridge_media_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "卡带介质在整机中体现为 System 16 以 ROM 板为可插拔介质，媒体提示归为 cartridge 以对应换卡叙事。",
+      "sources": []
+    },
+    {
+      "id": "sega_board_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "世嘉街机基板在整机中是 System 16 的品牌定位，它承上启下地串起世嘉 80 年代街机基板谱系与 MD 家用机。",
+      "sources": []
+    },
+    {
+      "id": "boot_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "开机流程：接通电源后，68000 从 ROM 板读取程序入口，初始化图形芯片与音源模块，进入游戏主循环，画面经 RGB 输出到框体 CRT。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "供电流程：街机电源输出 +5V 与 +12V，经主板电源接口分配到 CPU、图形芯片、音源模块与 ROM 板，各芯片按序上电复位。",
+      "sources": []
+    },
+    {
+      "id": "cpu_exec_flow",
+      "type": "flow",
+      "target": "cpu",
+      "text": "取指执行流程：68000 通过地址总线从 ROM 板取指，译码后在内部运算，再把结果写入内存或外设，驱动整局游戏逻辑。",
+      "sources": []
+    },
+    {
+      "id": "graphics_pipeline_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "图形流水线：图形芯片读取精灵与卷轴数据，合成背景层与活动块，经调色板查色后输出 RGB 信号到 CRT，完成一帧画面。",
+      "sources": []
+    },
+    {
+      "id": "sound_flow",
+      "type": "flow",
+      "target": "sound_module",
+      "text": "声音生成流程：音源模块接收 CPU 写入的指令，合成 FM 音色与节奏，输出音频信号到功放，驱动街机框体喇叭发声。",
+      "sources": []
+    },
+    {
+      "id": "rom_swap_flow",
+      "type": "flow",
+      "target": "rom_board",
+      "text": "换卡流程：关闭电源后拆下原 ROM 板，插入新游戏的 ROM 板，重新开机即可运行另一款游戏，实现基板复用的换卡运营。",
+      "sources": []
+    },
+    {
+      "id": "coin_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "投币流程：投币信号经输入口进入主板，CPU 累加投币数并进入可开始状态，玩家按下开始键即启动游戏，是街机运营闭环。",
+      "sources": []
+    },
+    {
+      "id": "video_output_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "视频输出流程：图形芯片生成数字 RGB 信号，经数模转换与同步合成，输出到框体 CRT 显像管，形成扫描线画面。",
+      "sources": []
+    },
+    {
+      "id": "bus_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "总线通信流程：68000 通过地址总线寻址、数据总线读写，把 ROM 数据、图形指令与音源参数分发到各芯片，协调整板工作。",
+      "sources": []
+    },
+    {
+      "id": "sprite_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "精灵绘制流程：图形芯片按 CPU 下发的精灵表逐行绘制活动块，叠加到卷轴背景之上，构成街机游戏多活动块的画面。",
+      "sources": []
+    },
+    {
+      "id": "rom_read_flow",
+      "type": "flow",
+      "target": "rom_board",
+      "text": "ROM 读取流程：CPU 输出地址到 ROM 板，ROM 芯片返回对应程序数据，CPU 逐字节读取游戏代码，完成取指与数据加载。",
+      "sources": []
+    },
+    {
+      "id": "shutdown_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "关机流程：切断电源后各芯片停止工作，电容放电，ROM 板保持内容不变，下次开机仍从同一游戏启动。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_insert_anim",
+      "type": "anim",
+      "target": "rom_board",
+      "text": "ROM 板插拔演示：ROM 板沿主板槽位垂直插入，金手指触点与插槽啮合，抽出时反向拔起，全程约 1 秒，直观展示换卡换游戏。",
+      "sources": []
+    },
+    {
+      "id": "boot_anim",
+      "type": "anim",
+      "target": "mainboard",
+      "text": "开机演示：电源接通瞬间，68000 复位并读取 ROM 程序，图形芯片与音源模块依次点亮，主板进入运行状态，展示整板上电时序。",
+      "sources": []
+    }
+  ]
+}

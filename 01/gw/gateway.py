@@ -39,6 +39,8 @@ if REPO_ROOT not in sys.path:  # 允许以 `python gw/gateway.py` 直接运行
     sys.path.insert(0, REPO_ROOT)
 
 # 常量
+# TASK-326-B：slots_summary 聚合消息携带的许可记录清单（与 release_check LICENSES 同源）。
+LICENSE_FILES = ("licenses/MAME.md", "licenses/SIMH.md", "licenses/Stella.md")
 START_TIMEOUT = 8.0        # 等待后端进入 running 的超时（秒）
 STOP_TIMEOUT = 5.0         # 等待后端自行退出的超时（秒）
 KILL_GRACE = 2.0           # terminate 后到 kill 的宽限（秒）
@@ -441,6 +443,8 @@ class Gateway:
                                  "license": entry["license"],
                                  "available": _binary_ok(name)}
             self.send(client, {"type": "list_emulators_ack", "emulators": listing})
+        elif mt == "slots_summary":
+            self.cmd_slots_summary(client)
         elif mt == "start_device":
             self.cmd_start_device(client, msg)
         elif mt == "input_event":
@@ -453,6 +457,29 @@ class Gateway:
             self.cmd_to_device(client, msg, "stop")
         else:
             self.reply_error(client, "UNSUPPORTED", "不支持的消息类型: %r" % mt)
+
+    def cmd_slots_summary(self, client: Any) -> None:
+        """TASK-326-B：全馆槽位部署态聚合回复（引擎/验收一键取数，替代多轮 --list 核对）。"""
+        import slot_loader  # noqa: PLC0415  延迟导入：与 main 同路径约定
+        import pkg_registry  # noqa: PLC0415
+        status: dict[str, dict[str, Any]] = {}
+        for sid, entry in slot_loader.slots_available().items():
+            if entry.get("binary_path"):
+                st = "live"
+            elif entry.get("module"):
+                st = "dry-run"
+            else:
+                st = "missing"
+            status[str(sid)] = {"run_status": st,
+                                "module": entry.get("module"),
+                                "binary_hint": entry.get("binary_hint")}
+        ready, wip = pkg_registry.discover_packages_full()
+        licenses_in_place = [l for l in LICENSE_FILES
+                             if os.path.isfile(os.path.join(REPO_ROOT, l))]
+        self.send(client, {"type": "slots_summary_ack",
+                           "slots": status,
+                           "licenses_in_place": licenses_in_place,
+                           "packages": {"ready": len(ready), "wip": len(wip)}})
 
     def cmd_start_device(self, client: Any, msg: dict[str, Any]) -> None:
         emulator = msg.get("emulator")
@@ -688,11 +715,32 @@ class Gateway:
         self.log("网关已退出")
 
 
+def run_healthcheck() -> int:
+    """TASK-326-F：起即自检即退（只读不写）。rc=0 正常；1 异常。"""
+    try:
+        from gw import __version__ as GW_VERSION, PROTOCOL_VERSION  # noqa: PLC0415
+        sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
+        import slot_loader  # noqa: PLC0415
+        import pkg_registry  # noqa: PLC0415
+        slots = slot_loader.slots_available()
+        ready, wip = pkg_registry.discover_packages_full()
+        print("[healthcheck] 网关 %s（协议 v%d）| 槽位 %d 个 | 完工包 %d / wip %d"
+              % (GW_VERSION, PROTOCOL_VERSION, len(slots), len(ready), len(wip)))
+        return 0
+    except Exception as exc:  # noqa: BLE001  自检异常即不健康
+        print("[healthcheck] 失败：%s" % exc, file=sys.stderr, flush=True)
+        return 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="模拟器网关（v2）")
     parser.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
     parser.add_argument("--port", type=int, default=7331, help="监听端口（默认 7331）")
+    parser.add_argument("--healthcheck", action="store_true",
+                        help="起即自检即退：打印版本/协议/槽位数/完工包数后退出（不起服务器）")
     args = parser.parse_args()
+    if args.healthcheck:
+        sys.exit(run_healthcheck())
     # TASK-46A：启动时把可用槽位自动注册进 EMULATORS（零槽位=行为不变）
     sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
     try:

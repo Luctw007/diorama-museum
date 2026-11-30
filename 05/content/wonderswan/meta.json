@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "wonderswan",
+    "name": {"zh": "WonderSwan", "en": "WonderSwan"},
+    "spec_version": "0.2", "version": "1.0.0", "engine_min_version": "0.1.0", "precision_level": "L2",
+    "authors": [{"name": "箱庭电子博物馆项目组", "role": "author"}],
+    "description": "1999 年 Bandai 发布的掌上游戏机，横井军平晚年设计的横竖双持掌机，屏幕可旋转、横竖两套键位布局，黑白液晶屏，廉价长续航。",
+    "category": "handheld",
+    "sources": [
+      {"type": "documentation", "title": "Wikipedia: WonderSwan", "url": "https://en.wikipedia.org/wiki/WonderSwan", "license": "cc", "accessed_at": "2026-11-28"},
+      {"type": "documentation", "title": "Wikipedia: Bandai", "url": "https://en.wikipedia.org/wiki/Bandai", "license": "cc", "accessed_at": "2026-11-28"},
+      {"type": "documentation", "title": "Computer History Museum", "url": "https://www.computerhistory.org/", "license": "visual_reference_only", "accessed_at": "2026-11-28"}
+    ],
+    "intro": {
+      "zh": "WonderSwan 是 Bandai 于 1999 年发布的掌上游戏机，也是横井军平晚年设计的横竖双持掌机。它通过可旋转屏幕与横竖两套键位布局，让玩家既能竖持也能横持游玩，以黑白液晶屏、单节 AA 电池长续航与廉价定位，在日版市场表现亮眼，是掌机史上独具特色的一页。",
+      "en": "The WonderSwan, released by Bandai in 1999, was a handheld designed late in Gunpei Yokoi's career. With a rotatable screen and dual vertical/horizontal button layouts, it let players hold the system either way, combining a monochrome LCD, single-AA battery endurance, and a low price into a distinctive Japanese-market handheld."
+    },
+    "era": 1999, "manufacturer": "Bandai"
+  },
+  "assemblies": [
+    {"id": "chassis", "name": "竖版机身", "role": {"zh": "WonderSwan 竖版机身，在整机中作为主体结构，承载黑白液晶屏、横竖两套键位与卡带槽，是 Bandai 1999 年横竖双持掌机的识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": null, "children": ["screen_module","d_pad","buttons","cartridge_slot","battery_compartment"], "components": ["cpu","ram","sound_ic"], "annotations": ["chassis_role","speaker_role","power_switch_role","boot_flow","dual_grip_flow","portable_flow","final_fantasy_flow","gunpei_flow","cheap_longlife_flow"], "mesh_ref": "assemblies/chassis.gltf"},
+    {"id": "screen_module", "name": "屏幕模块", "role": {"zh": "屏幕模块在整机中位于正面中央，以黑白液晶屏显示游戏画面，并可旋转以支持横竖双持，是 WonderSwan 的标志性升级。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "chassis", "children": [], "components": [], "annotations": ["screen_module_role","rotatable_screen_role","screen_rotation_flow","vertical_flow","horizontal_flow","screen_rotate_anim"], "mesh_ref": "assemblies/screen_module.gltf"},
+    {"id": "d_pad", "name": "十字键", "role": {"zh": "十字键在整机中提供横竖两套方向输入，竖持时位于左下、横持时承担方向控制，是掌机的主要方向控制件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "chassis", "children": [], "components": [], "annotations": ["d_pad_role","dual_keypad_role","input_flow"], "mesh_ref": "assemblies/d_pad.gltf"},
+    {"id": "buttons", "name": "按键", "role": {"zh": "按键区在整机中提供横竖两套动作键，竖持用 A/B、横持用 X/Y 系键位，承担确认与动作输入。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "chassis", "children": [], "components": [], "annotations": ["buttons_role","ab_button_role"], "mesh_ref": "assemblies/buttons.gltf"},
+    {"id": "cartridge_slot", "name": "卡带槽", "role": {"zh": "卡带槽在整机中位于机身顶部或背部，插入 WS 游戏卡带，是可插拔的识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "chassis", "children": [], "components": [], "annotations": ["cartridge_slot_role","cartridge_role","cartridge_flow","cartridge_insert_anim"], "mesh_ref": "assemblies/cartridge_slot.gltf"},
+    {"id": "battery_compartment", "name": "电池仓", "role": {"zh": "电池仓在整机中位于机身背部，装载单节 AA 电池为掌机供电，成就长续航。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "chassis", "children": [], "components": [], "annotations": ["battery_compartment_role","aa_battery_role","battery_flow"], "mesh_ref": "assemblies/battery_compartment.gltf"}
+  ],
+  "components": [
+    {"id": "cpu", "name": "CPU", "type": "ic", "role": {"zh": "CPU 在整机中负责取指译码执行游戏程序，是 NEC V30 MZ 类 8086 变体处理器，为整机的运算核心。"}, "assembly": "chassis", "annotations": ["cpu_role"]},
+    {"id": "ram", "name": "主内存芯片", "type": "ic", "role": {"zh": "主内存芯片在整机中提供工作内存，暂存运行时的程序与图形数据，支撑游戏运行。"}, "assembly": "chassis", "annotations": ["ram_role"]},
+    {"id": "sound_ic", "name": "音源芯片", "type": "ic", "role": {"zh": "音源芯片在整机中生成游戏音效与背景音乐，是掌机的音频核心。"}, "assembly": "chassis", "annotations": ["sound_ic_role"]}
+  ],
+  "runtime": {
+    "emulator": "none", "version": "1.0.0", "system": "WonderSwan（静态展示）", "media_hint": "cartridge", "bios_required": false, "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "handheld_lcd_0", "surface": "handheld_lcd", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "d_pad_up": {"map": "keyboard", "key": "KEY_UP"}, "d_pad_down": {"map": "keyboard", "key": "KEY_DOWN"},
+      "d_pad_left": {"map": "keyboard", "key": "KEY_LEFT"}, "d_pad_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "button_a": {"map": "keyboard", "key": "KEY_A"}, "button_b": {"map": "keyboard", "key": "KEY_B"},
+      "button_x": {"map": "keyboard", "key": "KEY_X"}, "start": {"map": "keyboard", "key": "KEY_ENTER"}
+    }
+  }
+}

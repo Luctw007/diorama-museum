@@ -1,0 +1,30 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "单色显示器（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [
+    {
+      "id": "crt_display_0",
+      "surface": "crt_display",
+      "type": "video",
+      "format": "rgba8"
+    }
+  ],
+  "input_map": {
+    "power": {
+      "map": "keyboard",
+      "key": "KEY_P"
+    },
+    "brightness_up": {
+      "map": "keyboard",
+      "key": "KEY_U"
+    },
+    "brightness_down": {
+      "map": "keyboard",
+      "key": "KEY_D"
+    }
+  }
+}

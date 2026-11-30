@@ -1,0 +1,200 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "crt-monitor",
+    "name": {
+      "zh": "CRT 显示器",
+      "en": "CRT Monitor"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "Apple II 配套的彩色 CRT 显示器外设，采用阴极射线管把主机送出的 NTSC 复合视频信号还原为彩色画面，是 1970 年代个人电脑系统最典型的显示输出设备。",
+    "category": "display",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Cathode-ray tube",
+        "url": "https://en.wikipedia.org/wiki/Cathode-ray_tube",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Apple II",
+        "url": "https://en.wikipedia.org/wiki/Apple_II",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ],
+    "intro": {
+      "zh": "CRT 显示器是 1970 年代个人电脑系统最典型的显示输出外设，以阴极射线管把主机送出的复合视频信号还原为文字与图像。作为 Apple II 的标准配套设备，它把主机内部不可见的电信号转化为可见画面，让个人电脑第一次以「屏幕」的面貌走进家庭与学校，是早期计算体验的窗口。",
+      "en": "The CRT monitor was the defining display peripheral of 1970s personal computers, using a cathode-ray tube to turn a host's composite video signal into text and pictures. As the standard companion to the Apple II, it turned invisible electrical signals into a visible screen, bringing the personal computer into homes and schools."
+    },
+    "era": 1976,
+    "manufacturer": "多家厂商"
+  },
+  "assemblies": [
+    {
+      "id": "chassis",
+      "name": "机箱",
+      "role": {
+        "zh": "机箱在整机中作为显示器后部的主体壳体，容纳显像管尾颈与内部视频放大、电源电路，并作为骨架装配显像管、前边框、控制面板与底座。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["tube", "bezel", "control_panel", "base"],
+      "components": ["video_amp", "power_board"],
+      "annotations": ["chassis_role", "chassis_body_role", "video_signal_flow", "interface_flow", "power_flow", "assembly_flow", "power_on_anim"],
+      "mesh_ref": "assemblies/chassis.gltf"
+    },
+    {
+      "id": "tube",
+      "name": "显像管",
+      "role": {
+        "zh": "显像管在整机中把复合视频信号还原为彩色画面，电子枪发射电子束逐行扫描屏面激发荧光粉，是整机最核心的显示器件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": ["crt_tube"],
+      "annotations": ["tube_role", "tube_glass_role", "screen_role", "electron_gun_role", "crt_principle_flow", "display_timeline_flow", "color_flow"],
+      "mesh_ref": "assemblies/tube.gltf"
+    },
+    {
+      "id": "bezel",
+      "name": "前边框",
+      "role": {
+        "zh": "前边框在整机中包覆显像管前缘并开有屏幕窗口，固定屏面玻璃，是整机前部的外观壳体。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["bezel_role", "bezel_window_role"],
+      "mesh_ref": "assemblies/bezel.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中提供亮度、对比度旋钮与电源开关，是用户调节画面与整机通断电的操作区。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role", "knob_role", "power_switch_role", "power_on_flow", "knob_adjust_flow", "brightness_flow", "contrast_flow", "knob_adjust_anim"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "base",
+      "name": "底座",
+      "role": {
+        "zh": "底座在整机中支撑机箱与显像管，通过俯仰铰链调节屏面角度，是整机底部承重支架。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["base_role", "base_tilt_role", "tilt_flow"],
+      "mesh_ref": "assemblies/base.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "crt_tube",
+      "name": "显像管",
+      "type": "mechanism",
+      "role": {
+        "zh": "显像管在整机中作为阴极射线管主体，负责把电信号转换为可见光画面，是显示链路的核心元件。"
+      },
+      "assembly": "tube",
+      "annotations": ["crt_tube_role"]
+    },
+    {
+      "id": "video_amp",
+      "name": "视频放大电路",
+      "type": "ic",
+      "role": {
+        "zh": "视频放大电路在整机中放大并处理复合视频信号，驱动显像管电子枪工作，是图像通路的中间级电路。"
+      },
+      "assembly": "chassis",
+      "annotations": ["video_amp_role"]
+    },
+    {
+      "id": "power_board",
+      "name": "电源板",
+      "type": "ic",
+      "role": {
+        "zh": "电源板在整机中把交流市电转换为各路直流电压与阳极高压，为整机供电。"
+      },
+      "assembly": "chassis",
+      "annotations": ["power_board_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "CRT 显示器（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "crt_display_0",
+        "surface": "crt_display",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "power": {
+        "map": "keyboard",
+        "key": "KEY_P"
+      },
+      "brightness_up": {
+        "map": "keyboard",
+        "key": "KEY_U"
+      },
+      "brightness_down": {
+        "map": "keyboard",
+        "key": "KEY_D"
+      }
+    }
+  }
+}

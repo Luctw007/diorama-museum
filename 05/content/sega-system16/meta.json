@@ -1,0 +1,259 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "sega-system16",
+    "name": {
+      "zh": "Sega System 16 基板",
+      "en": "Sega System 16 Arcade Board"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "era": 1985,
+    "manufacturer": "Sega",
+    "category": "game-console",
+    "description": "1985 年世嘉推出的 Sega System 16 街机基板，16 位街机平台，以 68000 主 CPU 与可换 ROM 板孕育了战斧、兽王记等名作。",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "intro": {
+      "zh": "Sega System 16 是世嘉于 1985 年推出的 16 位街机基板，以 Motorola 68000 为主 CPU，配图形芯片、音源模块与可换 ROM 板，通过更换 ROM 板更换游戏。它孕育了《战斧》《兽王记》等街机名作，其 68000 与图形思路更直接影响了世嘉 Mega Drive 家用机架构，是世嘉街机黄金年代的重要起点。",
+      "en": "The Sega System 16 is a 16-bit arcade board released by Sega in 1985, built around a Motorola 68000 CPU with a dedicated graphics chip, sound module and swappable ROM boards that change games. It birthed arcade hits such as Golden Axe and Altered Beast, and its 68000-and-graphics approach directly influenced the Sega Mega Drive home console architecture."
+    },
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Sega System 16",
+        "url": "https://en.wikipedia.org/wiki/Sega_System_16",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Sega",
+        "url": "https://en.wikipedia.org/wiki/Sega",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ]
+  },
+  "assemblies": [
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中作为核心承载板，安装 68000 主 CPU、图形芯片、音源模块与 ROM 板，是 Sega System 16 基板的主体。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["cpu", "graphics_chip", "sound_module", "rom_board"],
+      "components": ["m68000_cpu", "graphics_ic", "sound_ic"],
+      "annotations": [
+        "mainboard_role",
+        "sys16_1985_role",
+        "md_lineage_role",
+        "fr4_pcb_role",
+        "sega_board_role",
+        "boot_flow",
+        "power_flow",
+        "coin_flow",
+        "bus_flow",
+        "shutdown_flow",
+        "boot_anim"
+      ],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "cpu",
+      "name": "主 CPU",
+      "role": {
+        "zh": "主 CPU 在整机中执行游戏程序与逻辑运算，是 Sega System 16 基板的运算核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "cpu_role",
+        "dip_package_role",
+        "cpu_exec_flow"
+      ],
+      "mesh_ref": "assemblies/cpu.gltf"
+    },
+    {
+      "id": "graphics_chip",
+      "name": "图形芯片",
+      "role": {
+        "zh": "图形芯片在整机中处理精灵、卷轴与调色板，生成街机画面，是 System 16 的图形核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "graphics_chip_role",
+        "arcade_crt_role",
+        "graphics_pipeline_flow",
+        "video_output_flow",
+        "sprite_flow"
+      ],
+      "mesh_ref": "assemblies/graphics_chip.gltf"
+    },
+    {
+      "id": "sound_module",
+      "name": "音源模块",
+      "role": {
+        "zh": "音源模块在整机中生成 FM 音效与背景音乐，是 System 16 的声音核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "sound_module_role",
+        "sound_flow"
+      ],
+      "mesh_ref": "assemblies/sound_module.gltf"
+    },
+    {
+      "id": "rom_board",
+      "name": "ROM 板",
+      "role": {
+        "zh": "ROM 板在整机中存放游戏程序，插入主板槽位即可更换游戏，是换卡叙事的物理锚点。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "rom_board_role",
+        "rom_swap_design_role",
+        "cartridge_media_role",
+        "rom_swap_flow",
+        "rom_read_flow",
+        "rom_board_insert_anim"
+      ],
+      "mesh_ref": "assemblies/rom_board.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m68000_cpu",
+      "name": "Motorola 68000 处理器",
+      "type": "ic",
+      "role": {
+        "zh": "Motorola 68000 处理器在整机中执行游戏程序，是 Sega System 16 基板的主运算核心。"
+      },
+      "assembly": "mainboard",
+      "annotations": [
+        "m68000_cpu_role"
+      ],
+      "part_no": "MC68000"
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {
+        "zh": "图形芯片 IC 在整机中承担精灵与卷轴绘制，是 System 16 定制图形处理的核心元件。"
+      },
+      "assembly": "mainboard",
+      "annotations": [
+        "graphics_ic_role"
+      ]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {
+        "zh": "音源芯片 IC 在整机中负责 FM 合成与音效输出，是 System 16 声音系统的核心元件。"
+      },
+      "assembly": "mainboard",
+      "annotations": [
+        "sound_ic_role"
+      ]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Sega System 16 基板（静态展示）",
+    "media_hint": "cartridge",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "external_crt_0",
+        "surface": "external_crt",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "coin": {
+        "map": "keyboard",
+        "key": "KEY_C"
+      },
+      "joystick_up": {
+        "map": "keyboard",
+        "key": "KEY_UP"
+      },
+      "joystick_down": {
+        "map": "keyboard",
+        "key": "KEY_DOWN"
+      },
+      "joystick_left": {
+        "map": "keyboard",
+        "key": "KEY_LEFT"
+      },
+      "joystick_right": {
+        "map": "keyboard",
+        "key": "KEY_RIGHT"
+      },
+      "button_a": {
+        "map": "keyboard",
+        "key": "KEY_A"
+      },
+      "button_b": {
+        "map": "keyboard",
+        "key": "KEY_B"
+      },
+      "start": {
+        "map": "keyboard",
+        "key": "KEY_ENTER"
+      }
+    }
+  }
+}

@@ -73,6 +73,8 @@ R5_E_EXEC_FILES = (
 )
 # R5-e 占位文案白名单：「已通过静态验收」类表述放行（静态验收 ≠ 实机验证，防误报臆造）。
 R5_E_WHITELIST = ("静态",)
+# TASK-326-A：第三批四台（预留方案态，未建 manifest；321-A 维持暂停）。
+R6_THIRD_BATCH = ("hercules-s370", "openmsx-msx2", "mini-vmac-macplus", "86box-pcxt")
 
 fails = 0
 
@@ -350,6 +352,33 @@ def check_r5f() -> None:
     mark(fails == 0, "R5-f", "扩展自守：R1~R5 全硬断言 FAIL %d 处" % fails)
 
 
+def check_r6() -> None:
+    """R6 槽位健康汇总（TASK-326-A，恒信息级只打印不计 rc）：全槽位 run_status 计数 +
+    第三批四台未建提示 + 完工包 ready/wip 计数。"""
+    table = slot_loader.slots_available()
+    live: list[str] = []
+    dry: list[str] = []
+    missing: list[str] = []
+    for sid, entry in table.items():
+        st = run_status_of(entry)
+        if st == "live":
+            live.append(str(sid))
+        elif st == "dry-run":
+            dry.append(str(sid))
+        else:
+            missing.append(str(sid))
+    unbuilt = [s for s in R6_THIRD_BATCH if s not in table]
+    ready, wip = pkg_registry.discover_packages_full()
+    print("[INFO] R6 槽位健康汇总：live %d（%s）/ dry-run %d（%s）/ missing %d（%s）"
+          % (len(live), ",".join(live) or "无", len(dry), ",".join(dry) or "无",
+             len(missing), ",".join(missing) or "无"))
+    if unbuilt:
+        print("[INFO] R6 第三批四台未建槽位：%s（预留方案态，321-A 维持暂停）"
+              % ",".join(unbuilt))
+    print("[INFO] R6 完工包 ready %d / wip %d（恒信息级，不计 rc）"
+          % (len(ready), len(wip)))
+
+
 def run_smoke() -> None:
     cp = subprocess.run(
         [sys.executable, os.path.join(REPO, "scripts", "demo_frames.py"),
@@ -396,6 +425,7 @@ def main(argv: list[str] | None = None) -> int:
     check_r5d()
     check_r5e()
     check_r5f()
+    check_r6()
     if args.smoke:
         run_smoke()
     if args.snapshot:

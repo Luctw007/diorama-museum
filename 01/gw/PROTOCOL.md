@@ -58,6 +58,7 @@
 | `save_state` | `device_id`、`id`(str) | 全部 | 保存快照；`id` 为快照名 |
 | `load_state` | `device_id`、`id`(str) | 全部 | 回滚到快照 |
 | `stop` | `device_id` | 全部 | 停止设备 |
+| `slots_summary` | — | — | 查询全馆槽位部署态聚合（TASK-326-B），期望 `slots_summary_ack` |
 
 命令示例：
 
@@ -74,6 +75,7 @@
 |---|---|---|
 | `heartbeat_ack` | `running_devices`(obj: device_id→state) | 对 heartbeat 的响应 |
 | `list_emulators_ack` | `emulators`(obj: name→{desc,license,available}) | 已注册模拟器及其可用性 |
+| `slots_summary_ack` | `slots`(obj: slot_id→{run_status,module,binary_hint})、`licenses_in_place`(list)、`packages`({ready,wip}) | 槽位部署态聚合（TASK-326-B）：run_status ∈ live/dry-run/missing |
 | `start_device_ack` | `device_id`、`ok`(bool)、`emulator`、`info`(obj) | 后端进入 running 后返回 ok:true；失败走 error |
 | `frame_ready` | `device_id`、`frame_id`(int 从 1 递增)、`width`、`height`、`format`、`data_b64`、`ts` | 一帧画面。当前 `format` 固定 `rgb8`（RGB24，data 总长 width×height×3） |
 | `audio_chunk` | `device_id`、`seq`(int 递增)、`sample_rate`、`channels`、`format`、`data_b64` | 一段音频。当前 `format` 固定 `s16le`（16bit 有符号小端 PCM） |

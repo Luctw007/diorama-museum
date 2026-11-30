@@ -28,6 +28,9 @@ from demo_frames import Client, write_png, W, H  # noqa: E402
 
 REPO = os.path.dirname(SCRIPT_DIR)
 LAUNCH_PORT = 17341
+# TASK-326-E：真跑候选槽位直起拒绝白名单（与 gateway_client.gd RUN_CANDIDATE_SLOTS 同源）。
+# 口径：未转正/无二进制 → 「直起拒绝（待产包定案+用户编译二进制）→ 仅 demo 预览」。
+RUN_CANDIDATE_SLOTS = ("hercules-s370", "openmsx-msx2", "mini-vmac-macplus", "86box-pcxt")
 
 
 def find_pkg(device_id: str) -> str | None:
@@ -61,7 +64,11 @@ def decision_chain(device_id: str) -> tuple[dict, list[str]]:
                     slot.get("media_class") or "?", slot.get("bios_hint") or "?"))
     entry = slots.get(canon)
     if entry is None:
-        chain.append("决策: 槽位未建立 → MISSING（先按 slots/README.md 建 manifest）")
+        if canon in RUN_CANDIDATE_SLOTS:
+            chain.append("决策: 真跑候选槽位 %s 未转正（待产包定案+用户编译二进制）→ "
+                         "直起拒绝；可选 demo 预览（--force-demo）" % canon)
+        else:
+            chain.append("决策: 槽位未建立 → MISSING（先按 slots/README.md 建 manifest）")
         return mapping, chain
     if not entry.get("module"):
         chain.append("决策: 后端模块未实现（预留槽位）→ 暂不可真跑；"
@@ -70,6 +77,9 @@ def decision_chain(device_id: str) -> tuple[dict, list[str]]:
     if entry["binary_path"]:
         chain.append("决策: 槽位 %s 二进制就位（%s）→ 真实后端（管线待后端实现）"
                      % (canon, entry["binary_path"]))
+    elif canon in RUN_CANDIDATE_SLOTS:
+        chain.append("决策: 真跑候选槽位 %s 二进制未就位（待产包定案+用户编译二进制）→ "
+                     "直起拒绝；可选 demo 预览（--force-demo）" % canon)
     else:
         chain.append("决策: 二进制未就位 → EMULATOR_BINARY_MISSING + doctor 指引: "
                      "把二进制放入 %s 或设环境变量 %s"

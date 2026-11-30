@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "chassis_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "机箱在整机中作为显示器后部的主体壳体，包覆并固定显像管尾颈与内部视频放大、电源电路，是整机的承重骨架与信号处理舱体。",
+      "sources": []
+    },
+    {
+      "id": "tube_role",
+      "type": "role",
+      "target": "tube",
+      "text": "显像管在整机中把主机送来的复合视频信号还原为彩色画面，电子枪发射电子束逐行扫描屏面激发荧光粉发光，是整机最核心的显示器件。",
+      "sources": []
+    },
+    {
+      "id": "bezel_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "前边框在整机中包覆显像管前缘，开有屏幕窗口并固定屏面玻璃，是整机前部的外观壳体与显示窗口的边框。",
+      "sources": []
+    },
+    {
+      "id": "control_panel_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "控制面板在整机中提供亮度、对比度等调节旋钮与电源开关，位于前框下方，是用户调节画面与整机通断电的操作区。",
+      "sources": []
+    },
+    {
+      "id": "base_role",
+      "type": "role",
+      "target": "base",
+      "text": "底座在整机中支撑机箱与显像管，通过俯仰铰链让屏面角度可调，是整机底部承重与角度调节的支架。",
+      "sources": []
+    },
+    {
+      "id": "crt_tube_role",
+      "type": "role",
+      "target": "crt_tube",
+      "text": "显像管部件在整机中作为阴极射线管主体，由玻壳、屏面与电子枪组成，负责把电信号转换为可见光画面，是显示链路的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "video_amp_role",
+      "type": "role",
+      "target": "video_amp",
+      "text": "视频放大电路在整机中放大并处理来自主机视频输出座的复合视频信号，驱动显像管电子枪工作，是图像通路的中间级电路。",
+      "sources": []
+    },
+    {
+      "id": "power_board_role",
+      "type": "role",
+      "target": "power_board",
+      "text": "电源板在整机中把交流市电转换为显像管与视频电路所需的各路直流电压，为整机供电，是显示器的能量来源。",
+      "sources": []
+    },
+    {
+      "id": "screen_role",
+      "type": "role",
+      "target": "tube",
+      "text": "屏面在整机中作为显像管前端的显示窗口，以四比三比例呈现画面，关机态呈深灰纯色，亮机时由电子束激发荧光粉发光成像。",
+      "sources": []
+    },
+    {
+      "id": "electron_gun_role",
+      "type": "role",
+      "target": "tube",
+      "text": "电子枪在整机中位于显像管颈内，发射并聚焦电子束，经偏转后逐点逐行扫描屏面，是显像管成像的起点部件。",
+      "sources": []
+    },
+    {
+      "id": "bezel_window_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "屏窗在整机中开于前边框中央，框定显示区域并保护屏面玻璃边缘，是用户观看画面的视觉取景窗口。",
+      "sources": []
+    },
+    {
+      "id": "knob_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "旋钮在整机中供用户转动以调节亮度与对比度等显示参数，位于控制面板上，是显示器最典型的机械交互部件。",
+      "sources": []
+    },
+    {
+      "id": "power_switch_role",
+      "type": "role",
+      "target": "control_panel",
+      "text": "电源开关在整机中控制整机的通断电，位于控制面板或前框，由用户拨动或按压操作，是整机的启停控制件。",
+      "sources": []
+    },
+    {
+      "id": "chassis_body_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "机箱壳体在整机中构成显示器后部的外壳，容纳显像管尾颈、视频放大电路与电源板，并提供散热与屏蔽，是整机的防护壳体。",
+      "sources": []
+    },
+    {
+      "id": "base_tilt_role",
+      "type": "role",
+      "target": "base",
+      "text": "俯仰调节机构在整机中位于底座与机箱的连接处，允许屏面上下微调角度以适配观看视线，是整机的人体工学调节件。",
+      "sources": []
+    },
+    {
+      "id": "tube_glass_role",
+      "type": "role",
+      "target": "tube",
+      "text": "玻壳在整机中构成显像管的真空玻璃外壳，前部为屏面、后部收窄为管颈，内部维持高真空以保证电子束自由飞行。",
+      "sources": []
+    },
+    {
+      "id": "crt_principle_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "阴极射线管原理：电子枪发射的电子束在偏转磁场作用下逐行扫描，撞击屏面内壁荧光粉发光，快速刷新形成连续画面。",
+      "sources": []
+    },
+    {
+      "id": "video_signal_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "复合视频信号通路：主机视频输出座送出的 NTSC 复合视频经线缆进入显示器，由视频放大电路处理为驱动电子枪的亮度与同步信号。",
+      "sources": []
+    },
+    {
+      "id": "interface_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "接口接入：显示器经视频输出座接口接收 RCA 复合视频信号，线缆对接仅作建模示意，不落地为运行时接线资产。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "供电流程：电源板把交流市电转换为显像管阳极高压与视频电路低压，为整机各部件供电。",
+      "sources": []
+    },
+    {
+      "id": "assembly_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "结构装配：显像管、前边框、控制面板与底座以机箱为骨架装配成整机，构成完整的显示外设结构。",
+      "sources": []
+    },
+    {
+      "id": "power_on_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "开机流程：按下电源开关后电源板启动，电子枪预热并发射电子束，屏面由暗渐亮并浮现画面。",
+      "sources": []
+    },
+    {
+      "id": "knob_adjust_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "旋钮调节：转动亮度或对比度旋钮，改变视频电路对应参数，屏面亮度与对比度随之变化。",
+      "sources": []
+    },
+    {
+      "id": "brightness_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "亮度调节：转动亮度旋钮调整电子束强度，屏面整体明暗随之改变。",
+      "sources": []
+    },
+    {
+      "id": "contrast_flow",
+      "type": "flow",
+      "target": "control_panel",
+      "text": "对比度调节：转动对比度旋钮调整视频信号幅度，画面明暗层次随之变化。",
+      "sources": []
+    },
+    {
+      "id": "display_timeline_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "扫描时序：行扫描与场扫描同步信号控制电子束从左到右、从上到下逐行扫描，完成一帧画面的成像。",
+      "sources": []
+    },
+    {
+      "id": "color_flow",
+      "type": "flow",
+      "target": "tube",
+      "text": "彩色成像：屏面内壁按规律涂布红绿蓝荧光粉，电子束激发不同荧光粉发出对应色光，混合出彩色画面。",
+      "sources": []
+    },
+    {
+      "id": "tilt_flow",
+      "type": "flow",
+      "target": "base",
+      "text": "俯仰调节：转动底座俯仰铰链，屏面角度上下微调，以适配不同观看视线。",
+      "sources": []
+    },
+    {
+      "id": "knob_adjust_anim",
+      "type": "anim",
+      "target": "control_panel",
+      "text": "旋钮调节演示：转动控制面板上的亮度旋钮，屏面亮度随之变化，演示旋钮调校原理；单次全程约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "power_on_anim",
+      "type": "anim",
+      "target": "chassis",
+      "text": "开机演示：按下电源开关，屏面由暗渐亮并浮现彩色画面，演示 CRT 显像管开机成像过程；全程约 2 秒。",
+      "sources": []
+    }
+  ]
+}

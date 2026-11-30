@@ -198,7 +198,14 @@ func _handle_line(line: String) -> void:
 ## TASK-311-G：运行锁接线（depth_model §6 #4）——网关 status 消息驱动 ExplodeController
 ## 运行锁：state=running → set_device_running(true)，stopped/degraded → false。
 ## 节点缺失/方法缺失时静默（不崩）；真跑行为待 46 线 launch 后实机验证。
+## TASK-326-H：device_id 过滤防御——仅当 data.device_id 为空或 == DEVICE_ID 时驱动
+## 运行锁，多设备 status 广播不串扰；过滤不改变 running→true/其余→false 判定语义。
 func _handle_status(data: Dictionary) -> void:
+	var did := str(data.get("device_id", ""))
+	if did != "" and did != DEVICE_ID:
+		_set_info("[status] state=%s（device_id=%s 非本机，忽略）"
+				% [str(data.get("state", "")), did])
+		return
 	var state := str(data.get("state", ""))
 	var explode := get_node_or_null("/root/Main/DeviceRoot/ExplodeController")
 	if explode != null and explode.has_method("set_device_running"):

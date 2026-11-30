@@ -33,6 +33,15 @@ MAX_TOTAL = 30
 MAX_RUNNING = 4
 CO_ACTIVE_MAX_DEFAULT = 3      # 占位（待实测）
 MAX_FLOW_SLOTS = 60            # 30 台 × 2 流程位
+# TASK-326-G：B-05 顶点/材质预算口径表（depth_model §2 原文，不得臆造）。
+# 数据仍待 04 线正式资产 glTF 统计——口径已固化，B-05 保持 SKIP。
+B05_L0_MAX = 30000        # L0 整机 ≤3 万顶点
+B05_L1_EACH = 15000       # L1 每件 ≤1.5 万
+B05_L1_TOTAL = 100000     # L1 整机 ≤10 万
+B05_L2_EACH = 8000        # L2 每件 ≤8 千
+B05_L2_TOTAL = 250000     # L2 整机 ≤25 万
+B05_L3_COUNT = 20         # L3 代表件 ≤20 个/机
+B05_L3_EACH = 1000        # L3 每件 ≤1 千
 
 
 def load_layouts() -> list[dict]:
@@ -73,7 +82,10 @@ def main(argv: list[str] | None = None) -> int:
 
     print("  [SKIP] B-04 co_active_max 同屏激活上限（默认 %d，02 线 B-4 待实测——占位）" % CO_ACTIVE_MAX_DEFAULT)
     skips += 1
-    print("  [SKIP] B-05 顶点/材质预算（depth_model L0-L3，依赖正式资产 glTF 统计——占位）")
+    print("  [SKIP] B-05 顶点/材质预算——口径表已固化（depth_model §2）：L0≤%d / L1 每件≤%d·整机≤%d / "
+          "L2 每件≤%d·整机≤%d / L3 代表件≤%d 个·每件≤%d；数据待 04 线正式资产 glTF 统计"
+          % (B05_L0_MAX, B05_L1_EACH, B05_L1_TOTAL,
+             B05_L2_EACH, B05_L2_TOTAL, B05_L3_COUNT, B05_L3_EACH))
     skips += 1
 
     print("  [PASS] B-06 lod_scale/hall_group 取值域（复用 layout_check P-03 门禁，复读确认）")
