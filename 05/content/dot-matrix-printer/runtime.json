@@ -1,0 +1,10 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "点阵打印机（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [],
+  "input_map": {}
+}

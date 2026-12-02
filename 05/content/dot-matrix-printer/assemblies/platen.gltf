@@ -1,0 +1,206 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "TASK-315 low-poly"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "name": "platen"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "platen_mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 2
+          },
+          "indices": 3,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 4
+          },
+          "indices": 5,
+          "material": 2
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "black",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.05,
+          0.05,
+          0.06
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "psu",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.62,
+          0.65
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "panel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.25,
+          0.25,
+          0.28
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 48,
+      "type": "VEC3",
+      "min": [
+        -0.17300000000000001,
+        -0.005000000000000001,
+        -0.04
+      ],
+      "max": [
+        0.15,
+        0.045,
+        0.04
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5123,
+      "count": 216,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.155,
+        0.005000000000000001,
+        -0.015
+      ],
+      "max": [
+        0.155,
+        0.0505,
+        0.015
+      ]
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 144,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.14,
+        -0.005000000000000001,
+        -0.03
+      ],
+      "max": [
+        0.17400000000000002,
+        0.049,
+        0.037000000000000005
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 144,
+      "type": "SCALAR"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 576,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 576,
+      "byteLength": 432,
+      "target": 34963
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 384,
+      "byteLength": 288,
+      "target": 34963
+    },
+    {
+      "buffer": 2,
+      "byteOffset": 0,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 2,
+      "byteOffset": 384,
+      "byteLength": 288,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "data:application/octet-stream;base64,mpkZvgAAAAAK16O8mpkZPgAAAAAK16O8mpkZPgrXIz0K16O8mpkZvgrXIz0K16O8mpkZvgAAAAAK16M8mpkZPgAAAAAK16M8mpkZPgrXIz0K16M8mpkZvgrXIz0K16M8exQuvgrXo7vNzMy8mpkZvgrXo7vNzMy8mpkZvuxROD3NzMy8exQuvuxROD3NzMy8exQuvgrXo7vNzMw8mpkZvgrXo7vNzMw8mpkZvuxROD3NzMw8exQuvuxROD3NzMw86SYxvo/C9TvNzEy8DAIrvo/C9TvNzEy8DAIrvrgeBT3NzEy86SYxvrgeBT3NzEy86SYxvo/C9TvNzEw8DAIrvo/C9TvNzEw8DAIrvrgeBT3NzEw86SYxvrgeBT3NzEw8KVwPvgAAAAAK1yO9KVwPPgAAAAAK1yO9KVwPPm8SgzsK1yO9KVwPvm8SgzsK1yO9KVwPvgAAAAAK1yM9KVwPPgAAAAAK1yM9KVwPPm8SgzsK1yM9KVwPvm8SgzsK1yM9rkfhPQAAAACPwvW8uB4FPgAAAACPwvW8uB4FPm8SgzuPwvW8rkfhPW8SgzuPwvW8rkfhPQAAAACPwvU8uB4FPgAAAACPwvU8uB4FPm8SgzuPwvU8rkfhPW8SgzuPwvU8uB4FvgAAAACPwvW8rkfhvQAAAACPwvW8rkfhvW8SgzuPwvW8uB4Fvm8SgzuPwvW8uB4FvgAAAACPwvU8rkfhvQAAAACPwvU8rkfhvW8SgzuPwvU8uB4Fvm8SgzuPwvU8AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AGQAdAB4AGQAeABoAGwAaAB4AGwAeAB8AHAAdABkAHAAZABgAGwAfABwAGwAcABgAIAAhACIAIAAiACMAJAAmACUAJAAnACYAIQAlACYAIQAmACIAIwAiACYAIwAmACcAJAAlACEAJAAhACAAIwAnACQAIwAkACAAKAApACoAKAAqACsALAAuAC0ALAAvAC4AKQAtAC4AKQAuACoAKwAqAC4AKwAuAC8ALAAtACkALAApACgAKwAvACwAKwAsACgA",
+      "byteLength": 1008
+    },
+    {
+      "uri": "data:application/octet-stream;base64,UrgevgrXIzwK1yO8UrgePgrXIzwK1yO8UrgePo/C9TwK1yO8Urgevo/C9TwK1yO8UrgevgrXIzwK1yM8UrgePgrXIzwK1yM8UrgePo/C9TwK1yM8Urgevo/C9TwK1yM8UI0XPgrXozuPwnW846UbPgrXozuPwnW846UbPilcDz2PwnW8UI0XPilcDz2PwnW8UI0XPgrXozuPwnU846UbPgrXozuPwnU846UbPilcDz2PwnU8UI0XPilcDz2PwnU846UbvgrXozuPwnW8UI0XvgrXozuPwnW8UI0XvilcDz2PwnW846UbvilcDz2PwnW846UbvgrXozuPwnU8UI0XvgrXozuPwnU8UI0XvilcDz2PwnU846UbvilcDz2PwnU8uB4FvlyPQj2mm8S6uB4FPlyPQj2mm8S6uB4FPhfZTj2mm8S6uB4FvhfZTj2mm8S6uB4FvlyPQj2mm8Q6uB4FPlyPQj2mm8Q6uB4FPhfZTj2mm8Q6uB4FvhfZTj2mm8Q6AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AGQAdAB4AGQAeABoAGwAaAB4AGwAeAB8AHAAdABkAHAAZABgAGwAfABwAGwAcABgA",
+      "byteLength": 672
+    },
+    {
+      "uri": "data:application/octet-stream;base64,mpkZPgrXo7vNzMy8exQuPgrXo7vNzMy8exQuPuxROD3NzMy8mpkZPuxROD3NzMy8mpkZPgrXo7vNzMw8exQuPgrXo7vNzMw8exQuPuxROD3NzMw8mpkZPuxROD3NzMw85/spPgrXozuPwnW8Di0yPgrXozuPwnW8Di0yPilcDz2PwnW85/spPilcDz2PwnW85/spPgrXozuPwnU8Di0yPgrXozuPwnU8Di0yPilcDz2PwnU85/spPilcDz2PwnU8KVwPvp7vJz2PwvW8KVwPPp7vJz2PwvW8KVwPPjm0SD2PwvW8KVwPvjm0SD2PwvW8KVwPvp7vJz2PwvU8KVwPPp7vJz2PwvU8KVwPPjm0SD2PwvU8KVwPvjm0SD2PwvU8uB4Fvp7vJz0CKwc9uB4FPp7vJz0CKwc9uB4FPjm0SD0CKwc9uB4Fvjm0SD0CKwc9uB4Fvp7vJz1QjRc9uB4FPp7vJz1QjRc9uB4FPjm0SD1QjRc9uB4Fvjm0SD1QjRc9AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AGQAdAB4AGQAeABoAGwAaAB4AGwAeAB8AHAAdABkAHAAZABgAGwAfABwAGwAcABgA",
+      "byteLength": 672
+    }
+  ]
+}

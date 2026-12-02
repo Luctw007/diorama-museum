@@ -1,0 +1,210 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "asteroids-arcade",
+    "name": {
+      "zh": "Asteroids 街机框体",
+      "en": "Asteroids Arcade Cabinet"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1979 年 Atari（雅达利）推出的矢量图形射击街机框体，玩家以五键控台操控飞船旋转、推进、开火并进入超空间，击碎飘浮的小行星与来袭的飞碟，是黑白矢量显示器街机的经典名作。",
+    "category": "arcade",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Asteroids (video game)",
+        "url": "https://en.wikipedia.org/wiki/Asteroids_(video_game)",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Atari",
+        "url": "https://en.wikipedia.org/wiki/Atari",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ],
+    "intro": {
+      "zh": "Asteroids 街机框体是 Atari（雅达利）于 1979 年推出的矢量图形射击经典，玩家用五枚按键操控一艘三角箭形飞船，在黑白 X-Y 向量显示器上旋转、推进，开火击碎飘浮的小行星与来袭的飞碟。它以「惯性移动、碎块分裂、超空间逃生」的独特手感著称，是街机黄金时代矢量显示器游戏的开山代表作。",
+      "en": "The Asteroids arcade cabinet, released by Atari in 1979, has players pilot a triangular ship with five buttons on a monochrome X-Y vector display, rotating, thrusting, and firing to shatter drifting asteroids and incoming UFOs. Renowned for its inertial movement, splitting debris, and hyperspace escape, it is a landmark vector-display shooter of the golden age of arcade games."
+    },
+    "era": 1979,
+    "manufacturer": "Atari"
+  },
+  "assemblies": [
+    {
+      "id": "cabinet",
+      "name": "框体",
+      "role": {
+        "zh": "Asteroids 街机框体，一台 1979 年 Atari 推出的矢量图形射击经典街机；在整机中，黑色立式机箱统摄控制面板、投币门、矢量显示器、五键控台、单键、主板与扬声器，是街机暗房区「矢量显示器射击」叙事线的核心展品。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": null,
+      "children": ["control_panel", "coin_door", "vector_display", "buttons", "button", "mainboard", "speaker"],
+      "components": [],
+      "annotations": ["cabinet_role", "marquee_role", "arcade_history_flow", "high_score_flow"],
+      "mesh_ref": "assemblies/cabinet.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中承载五键控台与单键，是玩家操控飞船旋转、推进、开火与超空间的输入区域。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "coin_door",
+      "name": "投币门",
+      "role": {
+        "zh": "投币门在整机中用于投入硬币，投币后游戏开始，是可开合的识别部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["coin_mechanism"],
+      "annotations": ["coin_door_role", "coin_mechanism_role", "coin_slot_role", "coin_culture_flow", "coin_insert_anim"],
+      "mesh_ref": "assemblies/coin_door.gltf"
+    },
+    {
+      "id": "vector_display",
+      "name": "矢量显示器",
+      "role": {
+        "zh": "矢量显示器在整机中显示游戏画面，黑白 X-Y 向量显示（非光栅 CRT）呈现小行星、飞碟、飞船与线框星空的画面，是 Asteroids 框体区别于光栅 CRT 框体的核心识别件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["vector_display_role", "asteroid_field_flow", "ufo_flow", "ship_flow", "game_screen_flow"],
+      "mesh_ref": "assemblies/vector_display.gltf"
+    },
+    {
+      "id": "buttons",
+      "name": "五键控台",
+      "role": {
+        "zh": "五键控台在整机中承载左转、右转、推进、开火、超空间五枚按键，是玩家操控飞船的核心输入区域，也是 Asteroids 框体区别于摇杆框体的标志性操作件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["buttons_role", "five_buttons_role", "thrust_flow", "rotate_fire_loop_flow", "button_press_anim"],
+      "mesh_ref": "assemblies/buttons.gltf"
+    },
+    {
+      "id": "button",
+      "name": "单键",
+      "role": {
+        "zh": "单键在整机中作为按键通用件，用于演示开火（fire）键的按压，是玩家射击小行星与飞碟的核心输入按键。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["button_role", "fire_flow"],
+      "mesh_ref": "assemblies/button.gltf"
+    },
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中承载 CPU、矢量图形生成器与音源芯片，是框体运行游戏、生成矢量画面的计算核心。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["m6502_cpu", "vector_generator_ic", "sound_ic"],
+      "annotations": ["mainboard_role", "pcb_role", "cpu_vector_flow"],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "speaker",
+      "name": "扬声器",
+      "role": {
+        "zh": "扬声器在整机中播放游戏音效，射击声、小行星破碎声与飞碟出现声由此输出。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["speaker_role", "sound_flow"],
+      "mesh_ref": "assemblies/speaker.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m6502_cpu",
+      "name": "MOS 6502 CPU",
+      "type": "ic",
+      "role": {"zh": "MOS 6502 CPU 在整机中执行游戏逻辑，是 Asteroids 框体的运算核心。"},
+      "assembly": "mainboard",
+      "annotations": ["m6502_cpu_role"]
+    },
+    {
+      "id": "vector_generator_ic",
+      "name": "矢量图形生成器",
+      "type": "ic",
+      "role": {"zh": "矢量图形生成器在整机中驱动 X-Y 向量显示，绘制小行星、飞碟、飞船与线框星空的矢量画面。"},
+      "assembly": "mainboard",
+      "annotations": ["vector_generator_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {"zh": "音源芯片在整机中生成游戏音效，射击、破碎与飞碟音效由此产生。"},
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    },
+    {
+      "id": "coin_mechanism",
+      "name": "投币机构",
+      "type": "mechanism",
+      "role": {"zh": "投币机构在整机中识别投入的硬币，触发游戏开始。"},
+      "assembly": "coin_door",
+      "annotations": ["coin_mechanism_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Asteroids 街机框体（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "vector_display_0", "surface": "internal_crt", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "rotate_left": {"map": "keyboard", "key": "KEY_LEFT"},
+      "rotate_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "thrust": {"map": "keyboard", "key": "KEY_UP"},
+      "fire": {"map": "keyboard", "key": "KEY_SPACE"},
+      "hyperspace": {"map": "keyboard", "key": "KEY_LCTRL"}
+    }
+  }
+}

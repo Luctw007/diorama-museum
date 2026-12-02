@@ -1,0 +1,207 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "dot-matrix-printer",
+    "name": {
+      "zh": "点阵打印机",
+      "en": "Dot Matrix Printer"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "点阵打印机以撞针击打色带在纸上成字，支持复写纸多联打印，是 1970 年代末至 1990 年代办公环境最典型的打印输出外设。",
+    "category": "printer",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Dot matrix printer",
+        "url": "https://en.wikipedia.org/wiki/Dot_matrix_printer",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Apple II",
+        "url": "https://en.wikipedia.org/wiki/Apple_II",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ],
+    "intro": {
+      "zh": "点阵打印机是 1970 年代末至 1990 年代办公环境最典型的打印输出外设，以撞针击打色带在纸上逐点拼出字符。它支持复写纸多联打印，把计算机里的数据变成可以盖章、归档、寄送的纸质文档，是那个年代办公自动化的重要一环。",
+      "en": "The dot matrix printer was the defining print peripheral of offices from the late 1970s into the 1990s, striking a ribbon with pins to build characters dot by dot on paper. Supporting carbon-copy multi-part printing, it turned computer data into paper documents that could be stamped, filed, and mailed."
+    },
+    "era": 1978,
+    "manufacturer": "Epson"
+  },
+  "assemblies": [
+    {
+      "id": "case",
+      "name": "外壳",
+      "role": {
+        "zh": "外壳在整机中作为打印机的主体壳体，容纳打印头、滚筒、色带与电路，并作为骨架装配各机电部件与走纸机构。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["print_head", "platen", "ribbon_cartridge", "paper_feed", "pcb"],
+      "components": ["print_needle", "head_drive", "paper_stepper", "print_logic"],
+      "annotations": ["case_role", "case_body_role", "case_cover_role", "interface_flow", "power_flow", "assembly_flow"],
+      "mesh_ref": "assemblies/case.gltf"
+    },
+    {
+      "id": "print_head",
+      "name": "打印头",
+      "role": {
+        "zh": "打印头在整机中沿横向往复运动，撞针击打色带在纸上成字，是点阵打印机最核心的识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["print_head_role", "print_head_pin_role", "print_flow", "head_travel_flow", "impact_flow", "print_timeline_flow", "print_head_anim"],
+      "mesh_ref": "assemblies/print_head.gltf"
+    },
+    {
+      "id": "platen",
+      "name": "滚筒",
+      "role": {
+        "zh": "滚筒在整机中作为压纸轴托住纸张与打印头对压，保证击打转印时字迹清晰，是打印成字的关键支撑。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["platen_role", "platen_roller_role"],
+      "mesh_ref": "assemblies/platen.gltf"
+    },
+    {
+      "id": "ribbon_cartridge",
+      "name": "色带盒",
+      "role": {
+        "zh": "色带盒在整机中供给色带，使打印头击打时墨迹转印到纸上，是打印耗材的承载件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["ribbon_cartridge_role", "ribbon_strip_role", "ribbon_flow", "ribbon_advance_flow"],
+      "mesh_ref": "assemblies/ribbon_cartridge.gltf"
+    },
+    {
+      "id": "paper_feed",
+      "name": "走纸机构",
+      "role": {
+        "zh": "走纸机构在整机中牵引纸张前进，按行距逐行送纸，是打印机换行与连续打印的进给机构。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["paper_feed_role", "paper_path_role", "paper_advance_flow", "paper_timeline_flow", "paper_feed_anim"],
+      "mesh_ref": "assemblies/paper_feed.gltf"
+    },
+    {
+      "id": "pcb",
+      "name": "电路板",
+      "role": {
+        "zh": "电路板在整机中承载打印控制电路，解析主机打印数据并驱动打印头、走纸与色带机构协同工作。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["pcb_role", "data_flow"],
+      "mesh_ref": "assemblies/pcb.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "print_needle",
+      "name": "打印针",
+      "type": "mechanism",
+      "role": {
+        "zh": "打印针在整机中位于打印头内，按字符点阵逐针击打色带在纸上留下墨点，是成字的执行元件。"
+      },
+      "assembly": "case",
+      "annotations": ["print_needle_role"]
+    },
+    {
+      "id": "head_drive",
+      "name": "打印头驱动",
+      "type": "mechanism",
+      "role": {
+        "zh": "打印头驱动在整机中驱动打印头沿横向往复运动，使打印头逐字扫过纸面完成一行打印。"
+      },
+      "assembly": "case",
+      "annotations": ["head_drive_role"]
+    },
+    {
+      "id": "paper_stepper",
+      "name": "走纸步进电机",
+      "type": "motor",
+      "role": {
+        "zh": "走纸步进电机在整机中牵引纸张按行距前进，控制换行与连续走纸的进给量。"
+      },
+      "assembly": "case",
+      "annotations": ["paper_stepper_role"]
+    },
+    {
+      "id": "print_logic",
+      "name": "打印控制电路",
+      "type": "ic",
+      "role": {
+        "zh": "打印控制电路在整机中解析主机打印数据，协调打印头、走纸与色带的时序完成打印。"
+      },
+      "assembly": "case",
+      "annotations": ["print_logic_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "点阵打印机（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [],
+    "input_map": {}
+  }
+}

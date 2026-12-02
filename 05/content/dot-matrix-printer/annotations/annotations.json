@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "case_role",
+      "type": "role",
+      "target": "case",
+      "text": "外壳在整机中作为打印机的主体壳体，容纳打印头、滚筒、色带与电路，并作为骨架装配各机电部件与走纸机构。",
+      "sources": []
+    },
+    {
+      "id": "case_body_role",
+      "type": "role",
+      "target": "case",
+      "text": "外壳壳体在整机中构成打印机的金属与塑料外壳，包覆内部机电部件并提供结构支撑与散热，是打印机的防护壳体。",
+      "sources": []
+    },
+    {
+      "id": "case_cover_role",
+      "type": "role",
+      "target": "case",
+      "text": "上盖在整机中位于外壳顶部，可掀起以更换色带盒与清理卡纸，是打印机维护操作的活动盖板。",
+      "sources": []
+    },
+    {
+      "id": "print_head_role",
+      "type": "role",
+      "target": "print_head",
+      "text": "打印头在整机中沿横向往复运动，撞针击打色带在纸上成字，是点阵打印机最核心的识别件。",
+      "sources": []
+    },
+    {
+      "id": "print_head_pin_role",
+      "type": "role",
+      "target": "print_head",
+      "text": "撞针在整机中位于打印头前端，按字符点阵逐针伸出击打色带，是打印机成字的最小执行单元。",
+      "sources": []
+    },
+    {
+      "id": "platen_role",
+      "type": "role",
+      "target": "platen",
+      "text": "滚筒在整机中作为压纸轴托住纸张与打印头对压，保证击打转印时字迹清晰，是打印成字的关键支撑。",
+      "sources": []
+    },
+    {
+      "id": "platen_roller_role",
+      "type": "role",
+      "target": "platen",
+      "text": "压纸轴在整机中位于滚筒两端，与走纸机构配合压紧纸张，保证纸张平稳前进不偏斜。",
+      "sources": []
+    },
+    {
+      "id": "ribbon_cartridge_role",
+      "type": "role",
+      "target": "ribbon_cartridge",
+      "text": "色带盒在整机中供给色带，使打印头击打时墨迹转印到纸上，是打印耗材的承载件。",
+      "sources": []
+    },
+    {
+      "id": "ribbon_strip_role",
+      "type": "role",
+      "target": "ribbon_cartridge",
+      "text": "色带在整机中横贯打印头与纸张之间，随打印动作循环前进，把墨迹转印到纸上形成字迹。",
+      "sources": []
+    },
+    {
+      "id": "paper_feed_role",
+      "type": "role",
+      "target": "paper_feed",
+      "text": "走纸机构在整机中牵引纸张前进，按行距逐行送纸，是打印机换行与连续打印的进给机构。",
+      "sources": []
+    },
+    {
+      "id": "paper_path_role",
+      "type": "role",
+      "target": "paper_feed",
+      "text": "纸张在整机中沿走纸路径前进，经滚筒与打印头之间被逐行击打，是打印输出的承印介质。",
+      "sources": []
+    },
+    {
+      "id": "pcb_role",
+      "type": "role",
+      "target": "pcb",
+      "text": "电路板在整机中承载打印控制电路，解析主机打印数据并驱动打印头、走纸与色带机构协同工作。",
+      "sources": []
+    },
+    {
+      "id": "print_needle_role",
+      "type": "role",
+      "target": "print_needle",
+      "text": "打印针在整机中位于打印头内，按字符点阵逐针击打色带在纸上留下墨点，是成字的执行元件。",
+      "sources": []
+    },
+    {
+      "id": "head_drive_role",
+      "type": "role",
+      "target": "head_drive",
+      "text": "打印头驱动在整机中驱动打印头沿横向往复运动，使打印头逐字扫过纸面完成一行打印。",
+      "sources": []
+    },
+    {
+      "id": "paper_stepper_role",
+      "type": "role",
+      "target": "paper_stepper",
+      "text": "走纸步进电机在整机中牵引纸张按行距前进，控制换行与连续走纸的进给量。",
+      "sources": []
+    },
+    {
+      "id": "print_logic_role",
+      "type": "role",
+      "target": "print_logic",
+      "text": "打印控制电路在整机中解析主机打印数据，协调打印头、走纸与色带的时序完成打印。",
+      "sources": []
+    },
+    {
+      "id": "print_flow",
+      "type": "flow",
+      "target": "print_head",
+      "text": "打印流程：打印控制电路解析主机数据，驱动打印头横向移动，撞针按点阵击打色带在纸上成字。",
+      "sources": []
+    },
+    {
+      "id": "head_travel_flow",
+      "type": "flow",
+      "target": "print_head",
+      "text": "打印头横向移动：打印头驱动带动打印头沿导轨左右往复，逐字扫过纸面完成一行打印。",
+      "sources": []
+    },
+    {
+      "id": "paper_advance_flow",
+      "type": "flow",
+      "target": "paper_feed",
+      "text": "走纸流程：一行打印完成后，走纸步进电机牵引纸张按行距前进，进入下一行打印位置。",
+      "sources": []
+    },
+    {
+      "id": "ribbon_flow",
+      "type": "flow",
+      "target": "ribbon_cartridge",
+      "text": "色带转动：打印过程中色带盒内色带循环前进，使击打位置始终有新鲜墨带供转印。",
+      "sources": []
+    },
+    {
+      "id": "impact_flow",
+      "type": "flow",
+      "target": "print_head",
+      "text": "击打成字：撞针按字符点阵依次伸出，击打色带使墨迹转印到纸上，逐点拼出字符图形。",
+      "sources": []
+    },
+    {
+      "id": "interface_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "接口接入：Apple II 原版无原生打印机接口，需经扩展槽插 SSC 串行卡或并行接口卡挂接；仅清单级登记。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "供电流程：打印机从外部电源取电，经打印控制电路分配后给打印头、走纸与色带机构供电。",
+      "sources": []
+    },
+    {
+      "id": "assembly_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "结构装配：打印头、滚筒、色带盒、走纸机构与电路板以外壳为骨架装配成完整打印机。",
+      "sources": []
+    },
+    {
+      "id": "data_flow",
+      "type": "flow",
+      "target": "pcb",
+      "text": "数据通路：主机经接口卡把字符点阵数据送入打印机，打印控制电路解析并转换为撞针击打信号。",
+      "sources": []
+    },
+    {
+      "id": "print_timeline_flow",
+      "type": "flow",
+      "target": "print_head",
+      "text": "打印时序：打印头移动到打印位置，撞针按点阵击打，一行完成后走纸换行，如此循环直至打印结束。",
+      "sources": []
+    },
+    {
+      "id": "paper_timeline_flow",
+      "type": "flow",
+      "target": "paper_feed",
+      "text": "走纸时序：每行打印完成后走纸步进电机转一个行距，连续打印时纸张逐行匀速前进。",
+      "sources": []
+    },
+    {
+      "id": "ribbon_advance_flow",
+      "type": "flow",
+      "target": "ribbon_cartridge",
+      "text": "色带前进：打印头每击打一次，色带盒内棘轮带动色带前进一小段，避免反复击打同一位置。",
+      "sources": []
+    },
+    {
+      "id": "print_head_anim",
+      "type": "anim",
+      "target": "print_head",
+      "text": "打印头击打演示：打印头沿横向往复移动，撞针按点阵依次击打色带，示意点阵打印成字过程；单次全程约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "paper_feed_anim",
+      "type": "anim",
+      "target": "paper_feed",
+      "text": "走纸演示：走纸机构牵引纸张逐行前进，示意打印机换行与连续打印的走纸过程；单次全程约 2 秒。",
+      "sources": []
+    }
+  ]
+}

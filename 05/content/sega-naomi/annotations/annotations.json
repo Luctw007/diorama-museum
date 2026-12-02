@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "mainboard_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "主板在整机中作为 Naomi 基板的核心载板，承载 SH-4 主 CPU、图形芯片、音源模块与 GD-ROM 光驱接口，是整机运算与信号汇聚的平台。",
+      "sources": []
+    },
+    {
+      "id": "cpu_role",
+      "type": "role",
+      "target": "cpu",
+      "text": "主 CPU 在整机中执行游戏程序与逻辑运算，是 Naomi 基板与 Dreamcast 同源的 SH-4 处理器，是整机的运算核心。",
+      "sources": []
+    },
+    {
+      "id": "graphics_chip_role",
+      "type": "role",
+      "target": "graphics_chip",
+      "text": "图形芯片在整机中处理精灵、卷轴与调色板，生成 3D 街机画面，是 Naomi 基板的图形核心。",
+      "sources": []
+    },
+    {
+      "id": "sound_module_role",
+      "type": "role",
+      "target": "sound_module",
+      "text": "音源模块在整机中生成 PCM 音效与背景音乐，是 Naomi 基板的声音核心。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "ROM 板在整机中承载引导与基础数据，配合 GD-ROM 光驱完成游戏装载，是 Naomi 基板的程序载体。",
+      "sources": []
+    },
+    {
+      "id": "super_cap_role",
+      "type": "role",
+      "target": "super_cap",
+      "text": "超级电容在整机中维持短时供电，在断电时为关键参数与时钟提供保持，是 Naomi 基板的新增识别件。",
+      "sources": []
+    },
+    {
+      "id": "gdrom_drive_role",
+      "type": "role",
+      "target": "gdrom_drive",
+      "text": "GD-ROM 光驱在整机中读取 GD-ROM 游戏光盘，通过换碟更换游戏，是 Naomi 基板换游戏叙事的物理锚点。",
+      "sources": []
+    },
+    {
+      "id": "sh4_cpu_role",
+      "type": "role",
+      "target": "sh4_cpu",
+      "text": "Hitachi SH-4 处理器在整机中执行游戏程序，是 Naomi 基板与 Dreamcast 同源的主运算核心。",
+      "sources": []
+    },
+    {
+      "id": "graphics_ic_role",
+      "type": "role",
+      "target": "graphics_ic",
+      "text": "图形芯片 IC 在整机中承担精灵与多边形绘制，是 Naomi 基板定制图形处理的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "sound_ic_role",
+      "type": "role",
+      "target": "sound_ic",
+      "text": "音源芯片 IC 在整机中负责 PCM 合成与音效输出，是 Naomi 基板声音系统的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "naomi_1998_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "1998 年诞生在整机中体现为 Naomi 作为世嘉 90 年代末街机平台的历史地位，开启了街机与家用机同源的新阶段。",
+      "sources": []
+    },
+    {
+      "id": "dreamcast_lineage_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "Dreamcast 同源在整机中体现为 Naomi 的 SH-4 主 CPU 与图形架构与家用主机 Dreamcast 相通，是街机与家用互通的关键。",
+      "sources": []
+    },
+    {
+      "id": "gdrom_media_role",
+      "type": "role",
+      "target": "gdrom_drive",
+      "text": "GD-ROM 介质在整机中体现为 Naomi 以 GD-ROM 光盘为可换介质，媒体提示降级代指为 cd_rom 以对应换碟叙事。",
+      "sources": []
+    },
+    {
+      "id": "fr4_pcb_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "FR-4 PCB 在整机中是 Naomi 基板的物理载体，白色基板承载各芯片走线，是 90 年代末街机基板的标准形态。",
+      "sources": []
+    },
+    {
+      "id": "bga_package_role",
+      "type": "role",
+      "target": "cpu",
+      "text": "BGA 封装在整机中体现为 SH-4 芯片的球栅阵列封装工艺，是 90 年代末高集成度芯片封装的典型形态。",
+      "sources": []
+    },
+    {
+      "id": "sega_board_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "世嘉街机基板在整机中是 Naomi 的品牌定位，它承上启下地串起世嘉街机基板谱系与 Dreamcast 家用机。",
+      "sources": []
+    },
+    {
+      "id": "boot_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "开机流程：接通电源后，SH-4 从 ROM 板读取引导程序，初始化图形芯片与音源模块，载入 GD-ROM 游戏数据，画面经 RGB 输出到框体 CRT。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "供电流程：街机电源输出 +5V 与 +12V，经主板电源接口分配到 SH-4、图形芯片、音源模块与 GD-ROM 光驱，各芯片按序上电复位。",
+      "sources": []
+    },
+    {
+      "id": "coin_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "投币流程：投币信号经输入口进入主板，SH-4 累加投币数并进入可开始状态，玩家按下开始键即启动游戏，是街机运营闭环。",
+      "sources": []
+    },
+    {
+      "id": "cpu_exec_flow",
+      "type": "flow",
+      "target": "cpu",
+      "text": "取指执行流程：SH-4 通过总线从 ROM 板与内存取指，译码后运算，再把结果写入内存或外设，驱动整局游戏逻辑。",
+      "sources": []
+    },
+    {
+      "id": "graphics_pipeline_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "图形流水线：图形芯片读取多边形与精灵数据，合成背景与活动块，经调色板查色后输出 RGB 信号到 CRT，完成一帧画面。",
+      "sources": []
+    },
+    {
+      "id": "sound_flow",
+      "type": "flow",
+      "target": "sound_module",
+      "text": "声音生成流程：音源模块接收 SH-4 写入的指令，合成 PCM 音色与节奏，输出音频信号到功放，驱动街机框体喇叭发声。",
+      "sources": []
+    },
+    {
+      "id": "gdrom_load_flow",
+      "type": "flow",
+      "target": "gdrom_drive",
+      "text": "换碟加载流程：GD-ROM 光驱读入光盘数据，SH-4 将游戏程序载入内存，游戏从光盘启动，实现换碟换游戏。",
+      "sources": []
+    },
+    {
+      "id": "video_output_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "视频输出流程：图形芯片生成数字 RGB 信号，经数模转换与同步合成，输出到框体 CRT 显像管，形成扫描线画面。",
+      "sources": []
+    },
+    {
+      "id": "bus_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "总线通信流程：SH-4 通过地址总线寻址、数据总线读写，把光盘数据、图形指令与音源参数分发到各芯片，协调整板工作。",
+      "sources": []
+    },
+    {
+      "id": "gdrom_read_flow",
+      "type": "flow",
+      "target": "rom_board",
+      "text": "引导读取流程：ROM 板提供基础引导代码，SH-4 读取后跳转到 GD-ROM 光驱读取游戏主体，完成从引导到游戏的过渡。",
+      "sources": []
+    },
+    {
+      "id": "super_cap_backup_flow",
+      "type": "flow",
+      "target": "super_cap",
+      "text": "电容保持流程：断电时超级电容释放储存电荷，为关键参数与实时时钟维持短时供电，保证下次开机状态一致。",
+      "sources": []
+    },
+    {
+      "id": "shutdown_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "关机流程：切断电源后各芯片停止工作，超级电容维持短时供电，ROM 板与光盘内容保持不变，下次开机仍从同一游戏启动。",
+      "sources": []
+    },
+    {
+      "id": "gdrom_insert_anim",
+      "type": "anim",
+      "target": "gdrom_drive",
+      "text": "GD-ROM 换碟演示：演示 GD-ROM 光驱托盘弹出、放入光盘再收回的过程，展示换碟换游戏的街机运营机制，单次约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "boot_anim",
+      "type": "anim",
+      "target": "mainboard",
+      "text": "开机演示：电源接通瞬间，SH-4 复位并读取引导程序，图形芯片与音源模块依次点亮，主板进入运行状态，展示整板上电时序。",
+      "sources": []
+    }
+  ]
+}

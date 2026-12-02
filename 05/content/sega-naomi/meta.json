@@ -1,0 +1,267 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "sega-naomi",
+    "name": {
+      "zh": "Sega Naomi 基板",
+      "en": "Sega NAOMI Arcade Board"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "era": 1998,
+    "manufacturer": "Sega",
+    "category": "game-console",
+    "description": "1998 年世嘉推出的 Sega Naomi 街机基板，以 SH-4 主 CPU 与 GD-ROM 光驱换游戏，是 Dreamcast 同源基板，街机与家用互通。",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "intro": {
+      "zh": "Sega Naomi 是世嘉于 1998 年推出的街机基板，与家用主机 Dreamcast 同源，以 Hitachi SH-4 主 CPU 为核心，配图形芯片、音源模块、超级电容与 GD-ROM 光驱换游戏。它把街机与家用机的技术打通，孕育了《疯狂出租车》《VR 战士 4》等名作，是 90 年代末街机基板的重要代表。",
+      "en": "The Sega NAOMI is an arcade board released by Sega in 1998, sharing its architecture with the Dreamcast home console. Built around a Hitachi SH-4 main CPU with a graphics chip, sound module, super capacitor and GD-ROM drive, it bridged arcade and home hardware and hosted hits such as Crazy Taxi and Virtua Fighter 4."
+    },
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Sega NAOMI",
+        "url": "https://en.wikipedia.org/wiki/Sega_NAOMI",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Sega",
+        "url": "https://en.wikipedia.org/wiki/Sega",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ]
+  },
+  "assemblies": [
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中作为 Naomi 基板的核心载板，承载 SH-4 主 CPU、图形芯片、音源模块与 GD-ROM 光驱接口，是整机运算与信号汇聚的平台。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["cpu", "graphics_chip", "sound_module", "rom_board", "super_cap", "gdrom_drive"],
+      "components": ["sh4_cpu", "graphics_ic", "sound_ic"],
+      "annotations": [
+        "mainboard_role",
+        "naomi_1998_role",
+        "dreamcast_lineage_role",
+        "fr4_pcb_role",
+        "sega_board_role",
+        "boot_flow",
+        "power_flow",
+        "coin_flow",
+        "bus_flow",
+        "shutdown_flow",
+        "boot_anim"
+      ],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "cpu",
+      "name": "主 CPU",
+      "role": {
+        "zh": "主 CPU 在整机中执行游戏程序与逻辑运算，是 Naomi 基板与 Dreamcast 同源的 SH-4 处理器，是整机的运算核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["cpu_role", "bga_package_role", "cpu_exec_flow"],
+      "mesh_ref": "assemblies/cpu.gltf"
+    },
+    {
+      "id": "graphics_chip",
+      "name": "图形芯片",
+      "role": {
+        "zh": "图形芯片在整机中处理精灵、卷轴与调色板，生成 3D 街机画面，是 Naomi 基板的图形核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["graphics_chip_role", "graphics_pipeline_flow", "video_output_flow"],
+      "mesh_ref": "assemblies/graphics_chip.gltf"
+    },
+    {
+      "id": "sound_module",
+      "name": "音源模块",
+      "role": {
+        "zh": "音源模块在整机中生成 PCM 音效与背景音乐，是 Naomi 基板的声音核心。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["sound_module_role", "sound_flow"],
+      "mesh_ref": "assemblies/sound_module.gltf"
+    },
+    {
+      "id": "rom_board",
+      "name": "ROM 板",
+      "role": {
+        "zh": "ROM 板在整机中承载引导与基础数据，配合 GD-ROM 光驱完成游戏装载，是 Naomi 基板的程序载体。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["rom_board_role", "gdrom_read_flow"],
+      "mesh_ref": "assemblies/rom_board.gltf"
+    },
+    {
+      "id": "super_cap",
+      "name": "超级电容",
+      "role": {
+        "zh": "超级电容在整机中维持短时供电，在断电时为关键参数与时钟提供保持，是 Naomi 基板的新增识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["super_cap_role", "super_cap_backup_flow"],
+      "mesh_ref": "assemblies/super_cap.gltf"
+    },
+    {
+      "id": "gdrom_drive",
+      "name": "GD-ROM 光驱",
+      "role": {
+        "zh": "GD-ROM 光驱在整机中读取 GD-ROM 游戏光盘，通过换碟更换游戏，是 Naomi 基板换游戏叙事的物理锚点。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["gdrom_drive_role", "gdrom_media_role", "gdrom_load_flow", "gdrom_insert_anim"],
+      "mesh_ref": "assemblies/gdrom_drive.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "sh4_cpu",
+      "name": "Hitachi SH-4 处理器",
+      "type": "ic",
+      "role": {
+        "zh": "Hitachi SH-4 处理器在整机中执行游戏程序，是 Naomi 基板与 Dreamcast 同源的主运算核心。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["sh4_cpu_role"],
+      "part_no": "SH-4"
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {
+        "zh": "图形芯片 IC 在整机中承担精灵与多边形绘制，是 Naomi 基板定制图形处理的核心元件。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {
+        "zh": "音源芯片 IC 在整机中负责 PCM 合成与音效输出，是 Naomi 基板声音系统的核心元件。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Sega Naomi 基板（静态展示）",
+    "media_hint": "cd_rom",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "external_crt_0",
+        "surface": "external_crt",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "coin": {
+        "map": "keyboard",
+        "key": "KEY_C"
+      },
+      "joystick_up": {
+        "map": "keyboard",
+        "key": "KEY_UP"
+      },
+      "joystick_down": {
+        "map": "keyboard",
+        "key": "KEY_DOWN"
+      },
+      "joystick_left": {
+        "map": "keyboard",
+        "key": "KEY_LEFT"
+      },
+      "joystick_right": {
+        "map": "keyboard",
+        "key": "KEY_RIGHT"
+      },
+      "button_a": {
+        "map": "keyboard",
+        "key": "KEY_A"
+      },
+      "button_b": {
+        "map": "keyboard",
+        "key": "KEY_B"
+      },
+      "start": {
+        "map": "keyboard",
+        "key": "KEY_ENTER"
+      }
+    }
+  }
+}

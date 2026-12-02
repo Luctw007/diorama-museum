@@ -1,0 +1,243 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "cps2",
+    "name": {
+      "zh": "Capcom CPS-2 基板",
+      "en": "Capcom CPS-2 Arcade Board"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "era": 1993,
+    "manufacturer": "Capcom",
+    "category": "game-console",
+    "description": "1993 年 Capcom 推出的 CPS-2 街机基板，以 68000 主 CPU 与 QSound 音源子板，是《街头霸王 Zero》《恶魔战士》等格斗名作的诞生平台。",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "intro": {
+      "zh": "CPS-2（Capcom Play System 2）是 Capcom 于 1993 年推出的街机基板体系，是 CPS-1 的后继平台，以 Motorola 68000 主 CPU 搭配 QSound 音源子板与可更换 ROM 板。它相对 CPS-1 强化了画面与声音，并以电池加密防止盗版，承载了《街头霸王 Zero》《恶魔战士》等一系列格斗名作，是 90 年代街机格斗黄金年代的又一重要平台。",
+      "en": "The CPS-2 (Capcom Play System 2) is an arcade board system released by Capcom in 1993, succeeding the CPS-1. It pairs a Motorola 68000 main CPU with a QSound sound sub-board and swappable ROM boards, upgraded graphics and sound over the CPS-1, and battery-backed encryption to deter piracy. It hosted fighting hits such as Street Fighter Alpha and Darkstalkers."
+    },
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: CP System II",
+        "url": "https://en.wikipedia.org/wiki/CP_System_II",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Capcom",
+        "url": "https://en.wikipedia.org/wiki/Capcom",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/collections/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ]
+  },
+  "assemblies": [
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中作为 CPS-2 基板的核心载板，承载 68000 主 CPU、图形芯片、QSound 音源子板与 ROM 插槽，是整机运算与信号汇聚的平台。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["cpu", "graphics_chip", "qsound_board", "rom_board"],
+      "components": ["m68000_cpu", "graphics_ic", "sound_ic"],
+      "annotations": [
+        "mainboard_role",
+        "cps2_platform_role",
+        "cps2_encryption_role",
+        "capcom_badge_role",
+        "arcade_board_role",
+        "pcb_blue_role",
+        "boot_flow",
+        "boot_anim",
+        "coin_flow",
+        "game_start_flow",
+        "sf_alpha_six_button_flow",
+        "crt_output_flow",
+        "self_test_flow",
+        "power_flow"
+      ],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "cpu",
+      "name": "主 CPU",
+      "role": {
+        "zh": "主 CPU 在整机中执行游戏程序逻辑，是 CPS-2 基板的主运算核心，配合图形与 QSound 音源芯片驱动整机运行。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["cpu_role"],
+      "mesh_ref": "assemblies/cpu.gltf"
+    },
+    {
+      "id": "graphics_chip",
+      "name": "图形芯片",
+      "role": {
+        "zh": "图形芯片在整机中负责精灵与卷轴图层的合成输出，是《街头霸王 Zero》细腻画面与流畅动画的硬件基础。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["graphics_chip_role", "graphics_flow"],
+      "mesh_ref": "assemblies/graphics_chip.gltf"
+    },
+    {
+      "id": "qsound_board",
+      "name": "QSound 音源子板",
+      "role": {
+        "zh": "QSound 音源子板在整机中承载 QSound DSP 固件，负责采样音效与环绕声合成，是 CPS-2 相对 CPS-1 的核心差异件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": ["qsound_board_role", "qsound_dsp_role", "sound_flow"],
+      "mesh_ref": "assemblies/qsound_board.gltf"
+    },
+    {
+      "id": "rom_board",
+      "name": "ROM 板",
+      "role": {
+        "zh": "ROM 板在整机中承载游戏程序数据，通过插槽与主板连接，可插拔更换，是街机厅换游戏不停机的物理锚点。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "mainboard",
+      "children": [],
+      "components": [],
+      "annotations": [
+        "rom_board_role",
+        "rom_swap_role",
+        "rom_board_connector_role",
+        "rom_swap_flow",
+        "rom_board_insert_flow",
+        "rom_board_swap_anim"
+      ],
+      "mesh_ref": "assemblies/rom_board.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m68000_cpu",
+      "name": "Motorola 68000 CPU",
+      "type": "ic",
+      "role": {
+        "zh": "Motorola 68000 CPU 在整机中是 CPS-2 基板的主处理器，以 16/32 位架构执行游戏程序，是整机的逻辑核心。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["m68000_cpu_role", "cpu_sound_sync_flow"],
+      "part_no": "MC68000"
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {
+        "zh": "图形芯片在整机中处理精灵与图层合成，与 68000 协作生成《街头霸王 Zero》的画面，是 CPS-2 画质的核心来源。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "QSound 音源芯片",
+      "type": "ic",
+      "role": {
+        "zh": "QSound 音源芯片在整机中合成采样音效与环绕声，是 CPS-2 基板街机音色与环绕声表现的核心来源。"
+      },
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Capcom CPS-2 基板（静态展示）",
+    "media_hint": "cartridge",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {
+        "id": "external_crt_0",
+        "surface": "external_crt",
+        "type": "video",
+        "format": "rgba8"
+      }
+    ],
+    "input_map": {
+      "coin": {
+        "map": "keyboard",
+        "key": "KEY_C"
+      },
+      "joystick_up": {
+        "map": "keyboard",
+        "key": "KEY_UP"
+      },
+      "joystick_down": {
+        "map": "keyboard",
+        "key": "KEY_DOWN"
+      },
+      "joystick_left": {
+        "map": "keyboard",
+        "key": "KEY_LEFT"
+      },
+      "joystick_right": {
+        "map": "keyboard",
+        "key": "KEY_RIGHT"
+      },
+      "button_a": {
+        "map": "keyboard",
+        "key": "KEY_A"
+      },
+      "button_b": {
+        "map": "keyboard",
+        "key": "KEY_B"
+      },
+      "start": {
+        "map": "keyboard",
+        "key": "KEY_ENTER"
+      }
+    }
+  }
+}

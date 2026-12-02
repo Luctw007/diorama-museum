@@ -1,0 +1,18 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "Tempest 街机框体（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [
+    {"id": "vector_display_0", "surface": "internal_crt", "type": "video", "format": "rgba8"},
+    {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+  ],
+  "input_map": {
+    "rotate_left": {"map": "keyboard", "key": "KEY_LEFT"},
+    "rotate_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+    "fire": {"map": "keyboard", "key": "KEY_SPACE"},
+    "superzapper": {"map": "keyboard", "key": "KEY_LCTRL"}
+  }
+}

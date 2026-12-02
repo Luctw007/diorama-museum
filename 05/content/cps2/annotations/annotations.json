@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "mainboard_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "主板在整机中作为 CPS-2 基板的核心载板，承载 68000 主 CPU、图形芯片、QSound 音源子板与 ROM 插槽，是整机运算与信号汇聚的平台。",
+      "sources": []
+    },
+    {
+      "id": "cpu_role",
+      "type": "role",
+      "target": "cpu",
+      "text": "主 CPU 在整机中执行游戏程序逻辑，是 CPS-2 基板的主运算核心，配合图形与 QSound 音源芯片驱动整机运行。",
+      "sources": []
+    },
+    {
+      "id": "graphics_chip_role",
+      "type": "role",
+      "target": "graphics_chip",
+      "text": "图形芯片在整机中负责精灵与卷轴图层的合成输出，是《街头霸王 Zero》细腻画面与流畅动画的硬件基础。",
+      "sources": []
+    },
+    {
+      "id": "qsound_board_role",
+      "type": "role",
+      "target": "qsound_board",
+      "text": "QSound 音源子板在整机中承载 QSound DSP 固件，负责采样音效与环绕声合成，是 CPS-2 相对 CPS-1 的核心差异件。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "ROM 板在整机中承载游戏程序数据，通过插槽与主板连接，可插拔更换，是街机厅换游戏不停机的物理锚点。",
+      "sources": []
+    },
+    {
+      "id": "m68000_cpu_role",
+      "type": "role",
+      "target": "m68000_cpu",
+      "text": "Motorola 68000 CPU 在整机中是 CPS-2 基板的主处理器，以 16/32 位架构执行游戏程序，是整机的逻辑核心。",
+      "sources": []
+    },
+    {
+      "id": "graphics_ic_role",
+      "type": "role",
+      "target": "graphics_ic",
+      "text": "图形芯片在整机中处理精灵与图层合成，与 68000 协作生成《街头霸王 Zero》的画面，是 CPS-2 画质的核心来源。",
+      "sources": []
+    },
+    {
+      "id": "sound_ic_role",
+      "type": "role",
+      "target": "sound_ic",
+      "text": "QSound 音源芯片在整机中合成采样音效与环绕声，是 CPS-2 基板街机音色与环绕声表现的核心来源。",
+      "sources": []
+    },
+    {
+      "id": "cps2_platform_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "CPS-2 平台在整机中体现为 Capcom 于 1993 年推出的街机基板体系，是 CPS-1 的后继，孕育了《街头霸王 Zero》《恶魔战士》等格斗名作。",
+      "sources": []
+    },
+    {
+      "id": "cps2_encryption_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "电池加密在整机中体现为 CPS-2 的防破解设计，电池维持解密密钥，断电失效后基板自毁，是 CPS-2 标志性技术。",
+      "sources": []
+    },
+    {
+      "id": "qsound_dsp_role",
+      "type": "role",
+      "target": "qsound_board",
+      "text": "QSound DSP 在整机中负责采样音效与环绕声处理，为《街头霸王 Zero》的角色语音与打击音效提供更丰富的声音表现。",
+      "sources": []
+    },
+    {
+      "id": "rom_swap_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "换板机制在整机中是 CPS-2 街机运营的核心，运营商只需更换 ROM 板即可切换游戏，无需更换整块主板。",
+      "sources": []
+    },
+    {
+      "id": "capcom_badge_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "Capcom 品牌在整机中体现为基板上的厂商标识与型号丝印，是识别 CPS-2 基板与区分其他街机平台的关键。",
+      "sources": []
+    },
+    {
+      "id": "arcade_board_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "街机基板在整机中体现为 CPS-2 的开放式平台定位，供多家街机厂商组装框体，是街机黄金年代的代表性硬件。",
+      "sources": []
+    },
+    {
+      "id": "pcb_blue_role",
+      "type": "role",
+      "target": "mainboard",
+      "text": "蓝色 PCB 在整机中体现为 CPS-2 主板的基板配色特征，多层走线承载芯片与插槽，是 CPS-2 区别于 CPS-1 的视觉识别点。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_connector_role",
+      "type": "role",
+      "target": "rom_board",
+      "text": "ROM 插槽板在整机中通过金手指触点与主板连接，承载多枚 ROM 芯片，是游戏程序数据驻留与更换的载体。",
+      "sources": []
+    },
+    {
+      "id": "boot_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "开机流程：接通电源后 68000 主 CPU 复位启动，从 ROM 板读取程序，初始化图形与 QSound 音源芯片，进入游戏演示画面，整机开始运行。",
+      "sources": []
+    },
+    {
+      "id": "coin_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "投币流程：玩家投入硬币触发投币开关，CPS-2 基板检测到投币信号，游戏进入可开始状态，等待玩家按键开局。",
+      "sources": []
+    },
+    {
+      "id": "rom_swap_flow",
+      "type": "flow",
+      "target": "rom_board",
+      "text": "换板流程：街机厅运营商关闭电源后拔出旧 ROM 板，插入新游戏 ROM 板，重新开机即切换到新游戏，实现换板换游戏。",
+      "sources": []
+    },
+    {
+      "id": "game_start_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "开局流程：玩家按下开始键后，68000 从 ROM 板载入游戏数据，图形芯片渲染选人与对战画面，QSound 音源播放对应音乐。",
+      "sources": []
+    },
+    {
+      "id": "graphics_flow",
+      "type": "flow",
+      "target": "graphics_chip",
+      "text": "图形流程：68000 将精灵与图层指令下发图形芯片，图形芯片完成合成与调色板映射，输出 RGB 信号到外接 CRT 显示画面。",
+      "sources": []
+    },
+    {
+      "id": "sound_flow",
+      "type": "flow",
+      "target": "qsound_board",
+      "text": "声音流程：68000 将音效指令交给 QSound 音源子板，QSound DSP 合成采样音效与环绕声，经功放输出到外接扬声器。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_insert_flow",
+      "type": "flow",
+      "target": "rom_board",
+      "text": "ROM 板插拔流程：对准主板插槽，ROM 板沿垂直方向插入，金手指触点与插槽啮合，拔出时反向抽出，完成游戏程序的装卸。",
+      "sources": []
+    },
+    {
+      "id": "cpu_sound_sync_flow",
+      "type": "flow",
+      "target": "m68000_cpu",
+      "text": "主从协作流程：68000 主 CPU 运行游戏主循环，通过寄存器与中断与 QSound 音源侧通信，协调画面与声音同步。",
+      "sources": []
+    },
+    {
+      "id": "sf_alpha_six_button_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "六键对战流程：《街头霸王 Zero》以轻中重拳脚六键输入，玩家在 CPS-2 框体上组合按键搓招，68000 判定命中并结算伤害。",
+      "sources": []
+    },
+    {
+      "id": "crt_output_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "视频输出流程：图形芯片合成后的 RGB 信号经基板视频接口输出，接外接 CRT 显示器，以扫描线呈现《街头霸王 Zero》画面。",
+      "sources": []
+    },
+    {
+      "id": "self_test_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "自检流程：开机时 CPS-2 基板执行内存与图形音源自检，检查通过后进入游戏演示，异常则显示错误提示。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "mainboard",
+      "text": "供电流程：外部电源经基板电源接口输入，为主板各芯片与 ROM 板供电，电压稳定后整机进入工作状态。",
+      "sources": []
+    },
+    {
+      "id": "rom_board_swap_anim",
+      "type": "anim",
+      "target": "rom_board",
+      "text": "ROM 板插拔演示：演示 ROM 板从主板插槽拔出再插入的过程，展示金手指触点与插槽的啮合，体现街机换游戏机制，单次约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "boot_anim",
+      "type": "anim",
+      "target": "mainboard",
+      "text": "开机演示：演示 CPS-2 基板通电后 68000 复位、图形与 QSound 音源芯片启动、进入游戏演示画面的过程，展示基板开机时序。",
+      "sources": []
+    }
+  ]
+}

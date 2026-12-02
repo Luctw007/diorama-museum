@@ -1,0 +1,207 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "floppy-drive-525",
+    "name": {
+      "zh": "5.25 英寸软驱",
+      "en": "5.25\" Floppy Disk Drive"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "通用 5.25 英寸软盘驱动器，以磁头读写软盘磁性介质，是 1970 年代个人电脑最典型的可换介质存储外设。",
+    "category": "storage",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Floppy disk",
+        "url": "https://en.wikipedia.org/wiki/Floppy_disk",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Apple II",
+        "url": "https://en.wikipedia.org/wiki/Apple_II",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ],
+    "intro": {
+      "zh": "5.25 英寸软盘驱动器是 1970 年代个人电脑最典型的可换介质存储外设，以磁头贴紧旋转的软盘盘片读写磁性数据。它把程序与文档装进一张张轻巧的软盘，让用户第一次可以随身携带自己的数据，是个人电脑走向大众的关键一步。",
+      "en": "The 5.25-inch floppy disk drive was the defining removable-media storage peripheral of 1970s personal computers, reading and writing magnetic data with a head pressed against a spinning diskette. It put programs and documents onto portable disks, letting users carry their data for the first time."
+    },
+    "era": 1976,
+    "manufacturer": "Shugart/IBM"
+  },
+  "assemblies": [
+    {
+      "id": "chassis",
+      "name": "外壳",
+      "role": {
+        "zh": "外壳在整机中作为软驱的主体壳体，容纳盘片、读写头、步进电机与驱动电路，并作为骨架装配前面板、弹出机构与电路板。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["bezel", "read_head", "stepper_motor", "eject_mechanism", "pcb"],
+      "components": ["head_coil", "stepper_drive", "spindle_motor", "drive_logic"],
+      "annotations": ["chassis_role", "chassis_body_role", "spindle_flow", "interface_flow", "power_flow", "assembly_flow", "spindle_timeline_flow"],
+      "mesh_ref": "assemblies/chassis.gltf"
+    },
+    {
+      "id": "bezel",
+      "name": "前面板",
+      "role": {
+        "zh": "前面板在整机中位于软驱前部，开有软盘插入槽口并布置活动门与读写指示灯，是用户插拔软盘与观察状态的操作面。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["bezel_role", "bezel_slot_role", "bezel_led_role", "disk_insert_flow"],
+      "mesh_ref": "assemblies/bezel.gltf"
+    },
+    {
+      "id": "read_head",
+      "name": "读写头",
+      "role": {
+        "zh": "读写头在整机中贴紧软盘盘片读写数据，磁头沿径向移动定位到不同磁道，是软驱最核心的识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["read_head_role", "read_head_gap_role", "head_seek_flow", "read_write_flow", "head_seek_anim"],
+      "mesh_ref": "assemblies/read_head.gltf"
+    },
+    {
+      "id": "stepper_motor",
+      "name": "步进电机",
+      "role": {
+        "zh": "步进电机在整机中驱动读写头沿径向步进定位到不同磁道，是软驱磁头寻道机构的动力来源，识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["stepper_motor_role", "stepper_motor_lead_role", "stepper_flow", "seek_timeline_flow"],
+      "mesh_ref": "assemblies/stepper_motor.gltf"
+    },
+    {
+      "id": "eject_mechanism",
+      "name": "弹出机构",
+      "role": {
+        "zh": "弹出机构在整机中负责软盘的锁定与弹出，插入时卡住盘片、按压后释放弹出，是软驱的机械装卸件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["eject_mechanism_role", "eject_latch_role", "eject_flow", "eject_anim"],
+      "mesh_ref": "assemblies/eject_mechanism.gltf"
+    },
+    {
+      "id": "pcb",
+      "name": "电路板",
+      "role": {
+        "zh": "电路板在整机中承载读写、步进与主轴控制电路，接收控制器信号并驱动各机构协同工作。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "chassis",
+      "children": [],
+      "components": [],
+      "annotations": ["pcb_role", "data_flow"],
+      "mesh_ref": "assemblies/pcb.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "head_coil",
+      "name": "读写头线圈",
+      "type": "coil",
+      "role": {
+        "zh": "读写头线圈在整机中位于读写磁头组件内，把电信号转换为磁场读写盘片磁性介质，是数据读写的核心元件。"
+      },
+      "assembly": "chassis",
+      "annotations": ["head_coil_role"]
+    },
+    {
+      "id": "stepper_drive",
+      "name": "步进电机驱动",
+      "type": "mechanism",
+      "role": {
+        "zh": "步进电机驱动在整机中按控制器指令给步进电机分相供电，驱动磁头沿径向逐道步进定位。"
+      },
+      "assembly": "chassis",
+      "annotations": ["stepper_drive_role"]
+    },
+    {
+      "id": "spindle_motor",
+      "name": "主轴电机",
+      "type": "motor",
+      "role": {
+        "zh": "主轴电机在整机中驱动软盘以恒定转速旋转，使盘片相对磁头匀速运动，是数据读写的时间基准。"
+      },
+      "assembly": "chassis",
+      "annotations": ["spindle_motor_role"]
+    },
+    {
+      "id": "drive_logic",
+      "name": "驱动控制电路",
+      "type": "ic",
+      "role": {
+        "zh": "驱动控制电路在整机中控制读写、步进与主轴的时序，解析控制器信号并协调各机构协同工作。"
+      },
+      "assembly": "chassis",
+      "annotations": ["drive_logic_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "5.25 英寸软驱（静态展示）",
+    "media_hint": "floppy",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [],
+    "input_map": {}
+  }
+}

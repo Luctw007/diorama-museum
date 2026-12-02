@@ -1,4 +1,4 @@
-# ROADMAP.md — 箱庭电子博物馆路线图（v2.4）
+# ROADMAP.md — 箱庭电子博物馆路线图（v2.5）
 
 > MIT License — Copyright (c) 2026 箱庭电子博物馆项目组（Hako Electronic Museum Project）。本文档按 MIT 许可分发。
 >
@@ -59,6 +59,11 @@
 > neo-geo-pocket-color/frogger-arcade/ms-pac-man-arcade 4 包）+ 外设线新增 2 包（apple-ii-gamepad/
 > apple-ii-joystick），门禁 83/83、第三批执行链三卡滚动 v3（仍待用户点头）、第四批目录 id 复核 v4 +
 > 验收清单 v6 + BlackBerry 850 仍未补录；只更新状态、不新增方向。
+>
+> **v2.5 变更（TASK-332A）**：§三「当前进度」更新——游戏机线 **37 包全同步**（又新增 centipede-arcade/cps1/
+> sega-system16/wonderswan 4 包，cps1/sega-system16 原 WIP 转正）+ 外设线新增 2 包（crt-monitor/
+> monochrome-monitor），门禁 90/90、05 线 WIP 目录清零、第三批执行链总复核 v4（仍待用户点头）；只更新状态、
+> 不新增方向。
 
 ---
 
@@ -145,7 +150,7 @@
 - **如何判断可以翻篇**：`verify_all` 全馆全绿；四厅台本走查无红字；≥5 台真跑存证；全馆内容包
   的 REF 四查（目录↔内容包引用一致性）0 冲突。
 
-- **当前进度（v2.4，TASK-327O 同步，仅状态不新增方向）**：
+- **当前进度（v2.5，TASK-332A 同步，仅状态不新增方向）**：
   - **第二批 11 台全链收官**：第二批候选（31-60）已产 11 台（Nokia 3310 / Altair 8800 / Data General
     Nova / HP 2100 / UNIVAC I / CDC 6600 / Cray-1 / Apple IIe / Amiga 1000 / SPARCstation 1 / Nokia
     8110），全部 `validate 0 FAIL` + 目录反链 done；**体验侧台本/用例 11/11 双全覆盖**（`94_收官展厅体验
@@ -153,13 +158,13 @@
   - **第三批备料全齐、定案四步只差用户点头**：第三批首批 10 台研究卡 10/10 齐备（证据 S119–S136）+ 产包顺序与
     口径终版已出 + 验收清单 v3 + 02 侧顺序复核完成（262-B）+ allocate 预案已出（267-A）+ **产包口径卡 10/10
     （288-B）** + **台本草案 10/10（289-A）**；定案四步待用户点头（顺序确认 / 模拟器合规路径 / BIOS-ROM 红线）；
-    **点头后执行链三卡滚动 v3**（总衔接 327-A + allocate 实跑就绪 327-B + 产包排轮等待 327-C）。
+    **执行链总复核 v4**（332-B，续号无漂移、门禁预期 100/100）。
   - **第三批 / 第四批图鉴短卡全量已出**：第三批首批初稿（243-A）+ 全量定稿（263-B）；第四批全量
     （`图鉴短卡文本_第四批全量_v1.md`，268-B，10 台备底）。
-  - **家电影音与游戏机/外设产包推进**：家电影音 5 台 + PlayStation 6 包已产并已入镜像；游戏机线 **33 包全产包 +
-    反链 done + 镜像已同步**（18 家用机 + 8 手持 + 7 街机，含新增 game-boy-color/neo-geo-pocket-color/
-    frogger-arcade/ms-pac-man-arcade 等）+ **外设线 2 包**（apple-ii-gamepad P-IN-000008 / apple-ii-joystick
-    P-IN-000013），门禁升至 **83/83（75 内容包）**；镜像健康、无「已产未同步」时序差（05 线仅剩 2 个 WIP 目录低模在建）。
+  - **家电影音与游戏机/外设产包推进**：家电影音 5 台 + PlayStation 6 包已产并已入镜像；游戏机线 **37 包全产包 +
+    反链 done + 镜像已同步**（18 家用机 + 9 手持 + 10 街机，含新增 centipede-arcade/cps1/sega-system16/wonderswan，
+    其中 cps1/sega-system16 原 WIP 转正）+ **外设线 4 包**（apple-ii-gamepad/apple-ii-joystick/crt-monitor/
+    monochrome-monitor），门禁升至 **90/90（81 内容包）**；**05 线 WIP 目录清零**，镜像健康、无时序差。
   - **第四批研究卡 10/10 齐备**：第四批候选 10 台研究卡全部产出（证据 S137–S156，`第四批研究卡收尾档案_v1.md`，
     258-A/B），模拟器口径全 none + 候选标需核实。
   - **体验侧推进**：T-664、T-657、T-661 已复核（**已复核 3 / 待交付 8**）+ 第三批体验预案开题（264-B）+

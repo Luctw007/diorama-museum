@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "tempest-arcade",
+    "name": {
+      "zh": "Tempest 街机框体",
+      "en": "Tempest Arcade Cabinet"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1981 年 Atari（雅达利）推出的彩色矢量图形旋转射击街机框体，玩家以旋转拨轮操控炮台沿管状网格旋转，开火与超级爆破迎击沿网格爬下的敌机，是彩色矢量显示器街机的经典名作。",
+    "category": "arcade",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Tempest (video game)",
+        "url": "https://en.wikipedia.org/wiki/Tempest_(video_game)",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Atari",
+        "url": "https://en.wikipedia.org/wiki/Atari",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ],
+    "intro": {
+      "zh": "Tempest 街机框体是 Atari（雅达利）于 1981 年推出的彩色矢量图形旋转射击经典，玩家以一枚旋转拨轮操控炮台，在彩色 X-Y 向量显示器呈现的管状网格上旋转，开火与超级爆破迎击沿网格爬下的敌机。它以「旋转瞄准、纵深管状网格、彩色矢量画面」的独特风格著称，是街机黄金时代彩色矢量显示器游戏的代表名作。",
+      "en": "The Tempest arcade cabinet, released by Atari in 1981, has players rotate a claw around the rim of a tube-like web with a spinner knob, firing and launching superzappers at enemies that crawl up the tunnel on a color X-Y vector display. Renowned for its rotational aiming, deep tubular playfield, and vivid color vector graphics, it is a landmark color vector-display shooter of the golden age of arcade games."
+    },
+    "era": 1981,
+    "manufacturer": "Atari"
+  },
+  "assemblies": [
+    {
+      "id": "cabinet",
+      "name": "框体",
+      "role": {
+        "zh": "Tempest 街机框体，一台 1981 年 Atari 推出的彩色矢量图形旋转射击经典街机；在整机中，黑色立式机箱统摄控制面板、投币门、矢量显示器、旋转拨轮、按键、主板与扬声器，是街机暗房区「彩色矢量显示器射击」叙事线的核心展品。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": null,
+      "children": ["control_panel", "coin_door", "vector_display", "spinner", "button", "mainboard", "speaker"],
+      "components": [],
+      "annotations": ["cabinet_role", "marquee_role", "arcade_history_flow", "high_score_flow"],
+      "mesh_ref": "assemblies/cabinet.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中承载旋转拨轮与按键，是玩家操控炮台旋转、开火与超级爆破的输入区域。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "coin_door",
+      "name": "投币门",
+      "role": {
+        "zh": "投币门在整机中用于投入硬币，投币后游戏开始，是可开合的识别部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["coin_mechanism"],
+      "annotations": ["coin_door_role", "coin_mechanism_role", "coin_slot_role", "coin_culture_flow", "coin_insert_anim"],
+      "mesh_ref": "assemblies/coin_door.gltf"
+    },
+    {
+      "id": "vector_display",
+      "name": "矢量显示器",
+      "role": {
+        "zh": "矢量显示器在整机中显示游戏画面，彩色 X-Y 向量显示（Color-QuadraScan）呈现管状网格、旋转炮台、敌机与彩色向量星空的画面，是 Tempest 框体区别于黑白矢量框体的核心识别件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["vector_display_role", "tube_web_flow", "claw_flow", "enemy_flow", "game_screen_flow"],
+      "mesh_ref": "assemblies/vector_display.gltf"
+    },
+    {
+      "id": "spinner",
+      "name": "旋转拨轮",
+      "role": {
+        "zh": "旋转拨轮在整机中控制炮台沿管状网格旋转，是玩家旋转瞄准的核心输入件，也是 Tempest 框体区别于摇杆与按键框体的标志性操作件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["spinner_role", "spinner_knob_role", "rotate_flow", "rotate_fire_loop_flow", "spinner_spin_anim"],
+      "mesh_ref": "assemblies/spinner.gltf"
+    },
+    {
+      "id": "button",
+      "name": "按键",
+      "role": {
+        "zh": "按键在整机中承载开火（fire）与超级爆破（superzapper）两个按钮，是玩家迎击敌机的核心输入按键。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["button_role", "fire_flow", "superzapper_flow"],
+      "mesh_ref": "assemblies/button.gltf"
+    },
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中承载 CPU、彩色矢量图形生成器与音源芯片，是框体运行游戏、生成彩色矢量画面的计算核心。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["m6502_cpu", "vector_generator_ic", "sound_ic"],
+      "annotations": ["mainboard_role", "pcb_role", "cpu_vector_flow"],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "speaker",
+      "name": "扬声器",
+      "role": {
+        "zh": "扬声器在整机中播放游戏音效，射击声、爆炸声与敌机逼近声由此输出。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["speaker_role", "sound_flow"],
+      "mesh_ref": "assemblies/speaker.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m6502_cpu",
+      "name": "MOS 6502 CPU",
+      "type": "ic",
+      "role": {"zh": "MOS 6502 CPU 在整机中执行游戏逻辑，是 Tempest 框体的运算核心。"},
+      "assembly": "mainboard",
+      "annotations": ["m6502_cpu_role"]
+    },
+    {
+      "id": "vector_generator_ic",
+      "name": "彩色矢量图形生成器",
+      "type": "ic",
+      "role": {"zh": "彩色矢量图形生成器在整机中驱动 Color-QuadraScan 向量显示，绘制管状网格、旋转炮台、敌机与彩色矢量星空。"},
+      "assembly": "mainboard",
+      "annotations": ["vector_generator_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {"zh": "音源芯片在整机中生成游戏音效，射击、爆炸与敌机音效由此产生。"},
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    },
+    {
+      "id": "coin_mechanism",
+      "name": "投币机构",
+      "type": "mechanism",
+      "role": {"zh": "投币机构在整机中识别投入的硬币，触发游戏开始。"},
+      "assembly": "coin_door",
+      "annotations": ["coin_mechanism_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Tempest 街机框体（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "vector_display_0", "surface": "internal_crt", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "rotate_left": {"map": "keyboard", "key": "KEY_LEFT"},
+      "rotate_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "fire": {"map": "keyboard", "key": "KEY_SPACE"},
+      "superzapper": {"map": "keyboard", "key": "KEY_LCTRL"}
+    }
+  }
+}

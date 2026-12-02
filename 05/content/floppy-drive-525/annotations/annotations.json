@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "chassis_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "外壳在整机中作为软驱的主体壳体，容纳盘片、读写头、步进电机与驱动电路，并作为骨架装配前面板、弹出机构与电路板。",
+      "sources": []
+    },
+    {
+      "id": "chassis_body_role",
+      "type": "role",
+      "target": "chassis",
+      "text": "外壳壳体在整机中构成软驱的金属与塑料外壳，包覆内部盘片与机电部件并提供结构支撑与散热，是软驱的防护壳体。",
+      "sources": []
+    },
+    {
+      "id": "bezel_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "前面板在整机中位于软驱前部，开有软盘插入槽口并布置活动门与读写指示灯，是用户插拔软盘与观察状态的操作面。",
+      "sources": []
+    },
+    {
+      "id": "bezel_slot_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "插入槽口在整机中开于前面板中央，供软盘沿导轨插入软驱内部，是软盘进出软驱的通道入口。",
+      "sources": []
+    },
+    {
+      "id": "bezel_led_role",
+      "type": "role",
+      "target": "bezel",
+      "text": "读写指示灯在整机中位于前面板，软驱读写盘片时点亮，向用户提示当前正在读写的状态。",
+      "sources": []
+    },
+    {
+      "id": "read_head_role",
+      "type": "role",
+      "target": "read_head",
+      "text": "读写头在整机中贴紧软盘盘片读写数据，磁头沿径向移动定位到不同磁道，是软驱最核心的识别件。",
+      "sources": []
+    },
+    {
+      "id": "read_head_gap_role",
+      "type": "role",
+      "target": "read_head",
+      "text": "磁头缝隙在整机中位于读写头与盘片接触的一侧，聚焦磁通完成数据的写入与读出，是读写动作的焦点部位。",
+      "sources": []
+    },
+    {
+      "id": "stepper_motor_role",
+      "type": "role",
+      "target": "stepper_motor",
+      "text": "步进电机在整机中驱动读写头沿径向步进定位到不同磁道，是软驱磁头寻道机构的动力来源，识别件。",
+      "sources": []
+    },
+    {
+      "id": "stepper_motor_lead_role",
+      "type": "role",
+      "target": "stepper_motor",
+      "text": "丝杆导杆在整机中把步进电机的旋转转化为读写头的径向直线运动，带动磁头逐道精确步进。",
+      "sources": []
+    },
+    {
+      "id": "eject_mechanism_role",
+      "type": "role",
+      "target": "eject_mechanism",
+      "text": "弹出机构在整机中负责软盘的锁定与弹出，插入时卡住盘片、按压后释放弹出，是软驱的机械装卸件。",
+      "sources": []
+    },
+    {
+      "id": "eject_latch_role",
+      "type": "role",
+      "target": "eject_mechanism",
+      "text": "锁扣在整机中位于弹出机构内，软盘插入后扣住盘片保持定位，按压弹出键时释放盘片。",
+      "sources": []
+    },
+    {
+      "id": "pcb_role",
+      "type": "role",
+      "target": "pcb",
+      "text": "电路板在整机中承载读写、步进与主轴控制电路，接收控制器信号并驱动各机构协同工作。",
+      "sources": []
+    },
+    {
+      "id": "head_coil_role",
+      "type": "role",
+      "target": "head_coil",
+      "text": "读写头线圈在整机中位于读写磁头组件内，把电信号转换为磁场读写盘片磁性介质，是数据读写的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "stepper_drive_role",
+      "type": "role",
+      "target": "stepper_drive",
+      "text": "步进电机驱动在整机中按控制器指令给步进电机分相供电，驱动磁头沿径向逐道步进定位。",
+      "sources": []
+    },
+    {
+      "id": "spindle_motor_role",
+      "type": "role",
+      "target": "spindle_motor",
+      "text": "主轴电机在整机中驱动软盘以恒定转速旋转，使盘片相对磁头匀速运动，是数据读写的时间基准。",
+      "sources": []
+    },
+    {
+      "id": "drive_logic_role",
+      "type": "role",
+      "target": "drive_logic",
+      "text": "驱动控制电路在整机中控制读写、步进与主轴的时序，解析控制器信号并协调各机构协同工作。",
+      "sources": []
+    },
+    {
+      "id": "spindle_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "主轴旋转流程：主轴电机驱动软盘以恒定转速旋转，使盘片表面匀速掠过磁头，为数据读写提供时间基准。",
+      "sources": []
+    },
+    {
+      "id": "interface_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "接口接入：软驱经扁平排线与主机软驱控制器相连，控制器下发读写、步进与主轴信号；接口信号参数仅清单级引用。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "供电流程：软驱从主机电源取电，经驱动控制电路分配后给主轴电机、步进电机与读写电路供电。",
+      "sources": []
+    },
+    {
+      "id": "assembly_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "结构装配：前面板、读写头、步进电机、弹出机构与电路板以外壳为骨架装配成完整软驱。",
+      "sources": []
+    },
+    {
+      "id": "disk_insert_flow",
+      "type": "flow",
+      "target": "bezel",
+      "text": "软盘插入：软盘从前面板槽口沿导轨推入软驱，弹出机构锁扣卡住盘片并到位。",
+      "sources": []
+    },
+    {
+      "id": "head_seek_flow",
+      "type": "flow",
+      "target": "read_head",
+      "text": "磁头寻道：步进电机驱动读写头沿径向移动，逐道定位到目标磁道上方准备读写。",
+      "sources": []
+    },
+    {
+      "id": "read_write_flow",
+      "type": "flow",
+      "target": "read_head",
+      "text": "数据读写：读写头线圈把电信号转换为磁场写入盘片，或感应盘片磁化变化读出数据。",
+      "sources": []
+    },
+    {
+      "id": "stepper_flow",
+      "type": "flow",
+      "target": "stepper_motor",
+      "text": "步进定位：控制器按目标磁道数下发步进脉冲，步进电机逐相通电驱动磁头精确定位。",
+      "sources": []
+    },
+    {
+      "id": "eject_flow",
+      "type": "flow",
+      "target": "eject_mechanism",
+      "text": "弹出流程：按压弹出键后锁扣释放，弹出机构把软盘顶出槽口，用户取出盘片。",
+      "sources": []
+    },
+    {
+      "id": "data_flow",
+      "type": "flow",
+      "target": "pcb",
+      "text": "数据通路：主控芯片与驱动电路解析控制器信号，协调读写、步进与主轴动作完成一次磁盘访问。",
+      "sources": []
+    },
+    {
+      "id": "seek_timeline_flow",
+      "type": "flow",
+      "target": "stepper_motor",
+      "text": "寻道时序：先启动主轴待转速稳定，再步进寻道，磁头到位后稳定再读写，最后磁头回退。",
+      "sources": []
+    },
+    {
+      "id": "spindle_timeline_flow",
+      "type": "flow",
+      "target": "chassis",
+      "text": "转速时序：上电后主轴电机启动，盘片加速至额定转速并保持恒定，读写期间维持稳定转速。",
+      "sources": []
+    },
+    {
+      "id": "head_seek_anim",
+      "type": "anim",
+      "target": "read_head",
+      "text": "磁头寻道演示：步进电机带动读写头沿径向往复移动，示意磁头在不同磁道间寻道定位；单次全程约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "eject_anim",
+      "type": "anim",
+      "target": "eject_mechanism",
+      "text": "软盘弹出演示：弹出机构锁扣释放、盘片被顶出槽口，演示软盘的锁定与弹出过程；单次全程约 2 秒。",
+      "sources": []
+    }
+  ]
+}

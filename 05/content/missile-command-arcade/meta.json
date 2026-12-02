@@ -1,0 +1,212 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "missile-command-arcade",
+    "name": {
+      "zh": "Missile Command 街机框体",
+      "en": "Missile Command Arcade Cabinet"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1980 年 Atari（雅达利）推出的轨迹球防守射击街机框体，玩家以轨迹球移动防空准星、以三连发射按钮发射反导导弹，拦截来袭导弹并守护六座城市，是轨迹球控台黄金时代的经典名作。",
+    "category": "arcade",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Missile Command",
+        "url": "https://en.wikipedia.org/wiki/Missile_Command",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Atari",
+        "url": "https://en.wikipedia.org/wiki/Atari",
+        "license": "cc",
+        "accessed_at": "2026-11-30"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-30"
+      }
+    ],
+    "intro": {
+      "zh": "Missile Command 街机框体是 Atari（雅达利）于 1980 年推出的轨迹球防守射击经典，玩家用一颗轨迹球移动屏幕上的防空准星，以三连发射按钮发射反导导弹，拦截从天空倾泻而下的来袭导弹并守护地面上的六座城市。它以「轨迹球连续瞄准、三座导弹基地、守护城市」的冷战叙事著称，是街机黄金时代轨迹球射击类游戏的标志性名作。",
+      "en": "The Missile Command arcade cabinet, released by Atari in 1980, has players roll a trackball to move a crosshair and press three fire buttons to launch counter-missiles, intercepting incoming warheads and defending six cities on the ground. Renowned for its trackball aiming, three missile bases, and Cold War city-defense narrative, it is a landmark trackball shooter of the golden age of arcade games."
+    },
+    "era": 1980,
+    "manufacturer": "Atari"
+  },
+  "assemblies": [
+    {
+      "id": "cabinet",
+      "name": "框体",
+      "role": {
+        "zh": "Missile Command 街机框体，一台 1980 年 Atari 推出的轨迹球防守射击经典街机；在整机中，黑色立式机箱统摄控制面板、投币门、CRT 显示器、轨迹球、发射按钮、主板与扬声器，是街机暗房区「轨迹球防守射击」叙事线的核心展品。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": null,
+      "children": ["control_panel", "coin_door", "crt_display", "trackball", "button", "mainboard", "speaker"],
+      "components": [],
+      "annotations": ["cabinet_role", "marquee_role", "arcade_history_flow", "high_score_flow"],
+      "mesh_ref": "assemblies/cabinet.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中承载轨迹球与三连发射按钮，是玩家操控防空准星与发射反导导弹的输入区域。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "coin_door",
+      "name": "投币门",
+      "role": {
+        "zh": "投币门在整机中用于投入硬币，投币后游戏开始，是可开合的识别部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["coin_mechanism"],
+      "annotations": ["coin_door_role", "coin_mechanism_role", "coin_slot_role", "coin_culture_flow", "coin_insert_anim"],
+      "mesh_ref": "assemblies/coin_door.gltf"
+    },
+    {
+      "id": "crt_display",
+      "name": "CRT 显示器",
+      "role": {
+        "zh": "CRT 显示器在整机中显示游戏画面，光栅 CRT 呈现来袭导弹弹道、六座城市与反导爆炸的画面，是玩家观察战场与判断拦截时机的核心部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["crt_display_role", "missile_rain_flow", "city_defense_flow", "explosion_flow", "game_screen_flow"],
+      "mesh_ref": "assemblies/crt_display.gltf"
+    },
+    {
+      "id": "trackball",
+      "name": "轨迹球",
+      "role": {
+        "zh": "轨迹球在整机中控制防空准星移动，白色轨迹球是 Missile Command 框体与 Centipede 共用的轨迹球控制件，是玩家连续瞄准的标志性操作件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["trackball_role", "trackball_ball_role", "trackball_move_flow", "aim_fire_loop_flow", "trackball_roll_anim"],
+      "mesh_ref": "assemblies/trackball.gltf"
+    },
+    {
+      "id": "button",
+      "name": "发射按钮",
+      "role": {
+        "zh": "发射按钮在整机中承载三连发射按钮（对应三座导弹基地），是玩家发射反导导弹拦截来袭导弹的核心输入按键。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["button_role", "triple_fire_flow"],
+      "mesh_ref": "assemblies/button.gltf"
+    },
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中承载 CPU、图形芯片与音源芯片，是框体运行游戏、渲染战场画面的计算核心。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["m6502_cpu", "graphics_ic", "sound_ic"],
+      "annotations": ["mainboard_role", "pcb_role", "cpu_graphics_flow"],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "speaker",
+      "name": "扬声器",
+      "role": {
+        "zh": "扬声器在整机中播放游戏音效，导弹飞行声、爆炸声与警报声由此输出。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["speaker_role", "sound_flow"],
+      "mesh_ref": "assemblies/speaker.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m6502_cpu",
+      "name": "MOS 6502 CPU",
+      "type": "ic",
+      "role": {"zh": "MOS 6502 CPU 在整机中执行游戏逻辑，是 Missile Command 框体的运算核心。"},
+      "assembly": "mainboard",
+      "annotations": ["m6502_cpu_role"]
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {"zh": "图形芯片在整机中绘制游戏画面，呈现来袭导弹、六座城市与反导爆炸的角色形象。"},
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {"zh": "音源芯片在整机中生成游戏音效，导弹飞行、爆炸与警报音效由此产生。"},
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    },
+    {
+      "id": "coin_mechanism",
+      "name": "投币机构",
+      "type": "mechanism",
+      "role": {"zh": "投币机构在整机中识别投入的硬币，触发游戏开始。"},
+      "assembly": "coin_door",
+      "annotations": ["coin_mechanism_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Missile Command 街机框体（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "crt_display_0", "surface": "crt_display", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "track_up": {"map": "keyboard", "key": "KEY_UP"},
+      "track_down": {"map": "keyboard", "key": "KEY_DOWN"},
+      "track_left": {"map": "keyboard", "key": "KEY_LEFT"},
+      "track_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "track_fire1": {"map": "keyboard", "key": "KEY_Z"},
+      "track_fire2": {"map": "keyboard", "key": "KEY_X"},
+      "track_fire3": {"map": "keyboard", "key": "KEY_C"}
+    }
+  }
+}
