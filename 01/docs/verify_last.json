@@ -1,7 +1,7 @@
 {
-  "time": "2026-12-02 23:25:03",
-  "total": 97,
-  "passed": 97,
+  "time": "2026-12-03 00:37:29",
+  "total": 102,
+  "passed": 102,
   "steps": [
     {
       "name": "m0",
@@ -16,7 +16,7 @@
     {
       "name": "slots",
       "ok": true,
-      "note": "汇总：完工包 88，声明 slot 0，SC-01 违规 0"
+      "note": "汇总：完工包 93，声明 slot 0，SC-01 违规 0"
     },
     {
       "name": "catalog",
@@ -46,7 +46,7 @@
     {
       "name": "gw_health",
       "ok": true,
-      "note": "[healthcheck] 网关 0.2.0（协议 v2）| 槽位 8 个 | 完工包 88 / wip 0"
+      "note": "[healthcheck] 网关 0.2.0（协议 v2）| 槽位 8 个 | 完工包 93 / wip 0"
     },
     {
       "name": "pkg:altair-8800",
@@ -154,6 +154,16 @@
       "note": "FAIL 0"
     },
     {
+      "name": "pkg:defender-arcade",
+      "ok": true,
+      "note": "FAIL 0"
+    },
+    {
+      "name": "pkg:dial-up-modem",
+      "ok": true,
+      "note": "FAIL 0"
+    },
+    {
       "name": "pkg:donkey-kong-arcade",
       "ok": true,
       "note": "FAIL 0"
@@ -209,12 +219,22 @@
       "note": "FAIL 0"
     },
     {
+      "name": "pkg:game-and-watch",
+      "ok": true,
+      "note": "FAIL 0"
+    },
+    {
       "name": "pkg:game-boy",
       "ok": true,
       "note": "FAIL 0"
     },
     {
       "name": "pkg:game-boy-color",
+      "ok": true,
+      "note": "FAIL 0"
+    },
+    {
+      "name": "pkg:game-gear",
       "ok": true,
       "note": "FAIL 0"
     },
@@ -365,6 +385,11 @@
     },
     {
       "name": "pkg:psvita",
+      "ok": true,
+      "note": "FAIL 0"
+    },
+    {
+      "name": "pkg:qbert-arcade",
       "ok": true,
       "note": "FAIL 0"
     },

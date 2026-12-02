@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "game-and-watch",
+    "name": {"zh": "Game & Watch", "en": "Game & Watch"},
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [{"name": "箱庭电子博物馆项目组", "role": "author"}],
+    "description": "1980 年任天堂发布的 Game & Watch（Ball）掌上游戏机，翻盖外壳与单色段式液晶屏，内置固化游戏、无需卡带，是横井军平「枯萎技术的水平思考」的起点。",
+    "category": "handheld",
+    "sources": [
+      {"type": "documentation", "title": "Wikipedia: Game & Watch", "url": "https://en.wikipedia.org/wiki/Game_%26_Watch", "license": "cc", "accessed_at": "2026-12-02"},
+      {"type": "documentation", "title": "Wikipedia: Gunpei Yokoi", "url": "https://en.wikipedia.org/wiki/Gunpei_Yokoi", "license": "cc", "accessed_at": "2026-12-02"},
+      {"type": "documentation", "title": "Computer History Museum", "url": "https://www.computerhistory.org/", "license": "visual_reference_only", "accessed_at": "2026-12-02"}
+    ],
+    "intro": {
+      "zh": "Game & Watch 是任天堂于 1980 年发布的掌上游戏机，也是横井军平「枯萎技术的水平思考」的起点。它以翻盖折叠外壳与单色段式液晶屏为标志，用预制固定图形代替点阵显示，内置固化游戏、无需卡带，是任天堂掌机线的重要源头。",
+      "en": "The Game & Watch, released by Nintendo in 1980, marked the starting point of Gunpei Yokoi's 'lateral thinking with withered technology'. With its clamshell case and monochrome segmented LCD, it used fixed pre-drawn graphics instead of a dot-matrix screen and ran built-in games without cartridges, an important origin of Nintendo's handheld line."
+    },
+    "era": 1980,
+    "manufacturer": "Nintendo"
+  },
+  "assemblies": [
+    {"id": "case_front", "name": "前壳", "role": {"zh": "Game & Watch 翻盖外壳正面，在整机中作为主体结构，承载段式液晶屏、左右动作按键与内置主板，是翻盖折叠设计的识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": null, "children": ["case_back","lcd_panel","buttons","pcb","battery_compartment"], "components": ["mcu","lcd_driver","button_contacts"], "annotations": ["case_front_role","clamshell_role","speaker_role","power_switch_role","clock_role","boot_flow","clamshell_open_flow","ball_flow","time_flow","alarm_flow","signal_flow","portable_flow","design_flow","clamshell_open_anim"], "mesh_ref": "assemblies/case_front.gltf"},
+    {"id": "case_back", "name": "后壳", "role": {"zh": "翻盖外壳背面（后壳），在整机中与正面通过铰链相连，容纳电池仓与铭牌，是翻盖开合的载体。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["case_back_role"], "mesh_ref": "assemblies/case_back.gltf"},
+    {"id": "lcd_panel", "name": "段码屏", "role": {"zh": "单色段式液晶屏，在整机中位于正面中央，以预制固定图形显示游戏画面，是 Game & Watch 的标志性识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["lcd_panel_role","segment_lcd_role","lcd_display_flow"], "mesh_ref": "assemblies/lcd_panel.gltf"},
+    {"id": "buttons", "name": "按键", "role": {"zh": "左右动作软胶按键，在整机中位于屏幕两侧，提供左右方向与动作输入，是可按压识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["buttons_role","action_buttons_role","input_flow","button_press_anim"], "mesh_ref": "assemblies/buttons.gltf"},
+    {"id": "pcb", "name": "主板", "role": {"zh": "主板，在整机中承载内置固化 ROM 的单芯片主控与周边元件，运行固化游戏程序。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["pcb_role","rom_flow"], "mesh_ref": "assemblies/pcb.gltf"},
+    {"id": "battery_compartment", "name": "电池仓", "role": {"zh": "纽扣电池仓，在整机中位于机身背部，装载纽扣电池为掌机供电。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["battery_compartment_role","battery_role","battery_flow"], "mesh_ref": "assemblies/battery_compartment.gltf"}
+  ],
+  "components": [
+    {"id": "mcu", "name": "主控芯片", "type": "ic", "role": {"zh": "主控芯片在整机中集成了内置固化 ROM，运行段码掌机的固化游戏程序，是 G&W 单芯片方案的核心。"}, "assembly": "case_front", "annotations": ["mcu_role"]},
+    {"id": "lcd_driver", "name": "段码屏驱动芯片", "type": "ic", "role": {"zh": "段码屏驱动芯片在整机中驱动单色段式液晶屏显示预制固定图形。"}, "assembly": "case_front", "annotations": ["lcd_driver_role"]},
+    {"id": "button_contacts", "name": "按键导电垫", "type": "connector", "role": {"zh": "按键导电垫在整机中位于软胶按键下方，按压时接通电路产生输入信号。"}, "assembly": "case_front", "annotations": ["button_contacts_role"]}
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Game & Watch（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "handheld_lcd_0", "surface": "handheld_lcd", "type": "video", "format": "rgba8"}
+    ],
+    "input_map": {
+      "move_left": {"map": "keyboard", "key": "KEY_LEFT"},
+      "move_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "action_a": {"map": "keyboard", "key": "KEY_A"},
+      "action_b": {"map": "keyboard", "key": "KEY_B"}
+    }
+  }
+}

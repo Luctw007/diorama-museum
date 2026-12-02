@@ -1,0 +1,18 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "Q*bert 街机框体（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [
+    {"id": "crt_display_0", "surface": "crt_display", "type": "video", "format": "rgba8"},
+    {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+  ],
+  "input_map": {
+    "move_up_left": {"map": "keyboard", "key": "KEY_Q"},
+    "move_up_right": {"map": "keyboard", "key": "KEY_E"},
+    "move_down_left": {"map": "keyboard", "key": "KEY_Z"},
+    "move_down_right": {"map": "keyboard", "key": "KEY_C"}
+  }
+}

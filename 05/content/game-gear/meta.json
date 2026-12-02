@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "game-gear",
+    "name": {"zh": "Game Gear", "en": "Game Gear"},
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [{"name": "箱庭电子博物馆项目组", "role": "author"}],
+    "description": "1990 年世嘉发布的彩色掌上游戏机，背光彩色液晶屏与十字键布局，硬件强于同期对手但耗电较快，续航短板。",
+    "category": "handheld",
+    "sources": [
+      {"type": "documentation", "title": "Wikipedia: Game Gear", "url": "https://en.wikipedia.org/wiki/Game_Gear", "license": "cc", "accessed_at": "2026-12-02"},
+      {"type": "documentation", "title": "Wikipedia: Sega", "url": "https://en.wikipedia.org/wiki/Sega", "license": "cc", "accessed_at": "2026-12-02"},
+      {"type": "documentation", "title": "Computer History Museum", "url": "https://www.computerhistory.org/", "license": "visual_reference_only", "accessed_at": "2026-12-02"}
+    ],
+    "intro": {
+      "zh": "Game Gear 是世嘉于 1990 年发布的彩色掌上游戏机。它以背光彩色液晶屏与十字键布局为标志，硬件强于同期无背光绿屏的对手，却因耗电较快而续航短，是掌机史上「性能路线与续航路线」之争的经典案例。",
+      "en": "The Game Gear, released by Sega in 1990, was a color handheld. Marked by its backlit color LCD and D-pad layout, it was technically stronger than its green-screened contemporary yet suffered short battery life, a classic case of the performance-versus-endurance trade-off in handheld history."
+    },
+    "era": 1990,
+    "manufacturer": "Sega"
+  },
+  "assemblies": [
+    {"id": "case_front", "name": "前壳", "role": {"zh": "Game Gear 机身正面，在整机中作为主体结构，承载背光彩色液晶屏、十字键与动作键，是掌机的识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": null, "children": ["case_back","lcd_panel","d_pad","buttons","cartridge_slot"], "components": ["cpu","vdp","lcd_driver"], "annotations": ["case_front_role","speaker_role","power_switch_role","boot_flow","signal_flow","portable_flow","ms_compat_flow","market_flow"], "mesh_ref": "assemblies/case_front.gltf"},
+    {"id": "case_back", "name": "后壳", "role": {"zh": "Game Gear 机身背面，在整机中容纳电池仓盖与卡带仓，是掌机的后部结构。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["case_back_role","battery_role","battery_flow"], "mesh_ref": "assemblies/case_back.gltf"},
+    {"id": "lcd_panel", "name": "液晶彩屏", "role": {"zh": "背光彩色液晶屏，在整机中位于正面中央，显示彩色游戏画面，是 Game Gear 的标志性识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["lcd_panel_role","backlight_lcd_role","lcd_display_flow","backlight_flow"], "mesh_ref": "assemblies/lcd_panel.gltf"},
+    {"id": "d_pad", "name": "十字键", "role": {"zh": "十字键，在整机中提供上下左右方向输入，是主要方向控制件，也是可按压识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["d_pad_role","dpad_recognize_role","input_flow","button_press_anim"], "mesh_ref": "assemblies/d_pad.gltf"},
+    {"id": "buttons", "name": "按键", "role": {"zh": "按键区，在整机中提供双动作键与 Start 键，承担跳跃、攻击与开始输入。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["buttons_role","action_start_role","action_flow","start_flow"], "mesh_ref": "assemblies/buttons.gltf"},
+    {"id": "cartridge_slot", "name": "卡带槽", "role": {"zh": "卡带槽，在整机中位于机身顶部，插入 GG 卡带读取游戏，是可插拔识别件。"}, "transform": {"translation": [0.0,0.0,0.0], "rotation": [0.0,0.0,0.0,1.0], "scale": [1.0,1.0,1.0]}, "parent": "case_front", "children": [], "components": [], "annotations": ["cartridge_slot_role","cartridge_role","cartridge_flow","cartridge_insert_anim"], "mesh_ref": "assemblies/cartridge_slot.gltf"}
+  ],
+  "components": [
+    {"id": "cpu", "name": "Z80 主处理器", "type": "ic", "role": {"zh": "Z80 主处理器在整机中负责取指译码执行游戏程序，是掌机的运算核心。"}, "assembly": "case_front", "annotations": ["cpu_role"]},
+    {"id": "vdp", "name": "视频显示处理器", "type": "ic", "role": {"zh": "视频显示处理器在整机中生成彩色画面，支持丰富色彩与精灵图形。"}, "assembly": "case_front", "annotations": ["vdp_role"]},
+    {"id": "lcd_driver", "name": "背光彩屏驱动芯片", "type": "ic", "role": {"zh": "背光彩屏驱动芯片在整机中驱动彩色液晶屏与背光，输出彩色显示。"}, "assembly": "case_front", "annotations": ["lcd_driver_role"]}
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Game Gear（静态展示）",
+    "media_hint": "cartridge",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "handheld_lcd_0", "surface": "handheld_lcd", "type": "video", "format": "rgba8"}
+    ],
+    "input_map": {
+      "dpad_up": {"map": "keyboard", "key": "KEY_UP"},
+      "dpad_down": {"map": "keyboard", "key": "KEY_DOWN"},
+      "dpad_left": {"map": "keyboard", "key": "KEY_LEFT"},
+      "dpad_right": {"map": "keyboard", "key": "KEY_RIGHT"},
+      "action_1": {"map": "keyboard", "key": "KEY_1"},
+      "action_2": {"map": "keyboard", "key": "KEY_2"},
+      "start": {"map": "keyboard", "key": "KEY_ENTER"}
+    }
+  }
+}

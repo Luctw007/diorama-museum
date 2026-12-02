@@ -1,0 +1,377 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "TASK-315 low-poly"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "name": "lcd_panel"
+    }
+  ],
+  "meshes": [
+    {
+      "name": "lcd_panel_mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 2
+          },
+          "indices": 3,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 4
+          },
+          "indices": 5,
+          "material": 2
+        },
+        {
+          "attributes": {
+            "POSITION": 6
+          },
+          "indices": 7,
+          "material": 3
+        },
+        {
+          "attributes": {
+            "POSITION": 8
+          },
+          "indices": 9,
+          "material": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 10
+          },
+          "indices": 11,
+          "material": 5
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "panel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.25,
+          0.25,
+          0.28
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "screen",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02,
+          0.02,
+          0.03
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "black",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.05,
+          0.05,
+          0.06
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "white",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "pcb",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.08,
+          0.25,
+          0.12
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "chip",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3",
+      "min": [
+        -0.045,
+        0.025,
+        -0.0055
+      ],
+      "max": [
+        0.045,
+        0.07500000000000001,
+        0.002
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5123,
+      "count": 144,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3",
+      "min": [
+        -0.04,
+        0.030000000000000002,
+        -0.001
+      ],
+      "max": [
+        0.04,
+        0.07,
+        0.003
+      ]
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.045,
+        0.0235,
+        -0.002
+      ],
+      "max": [
+        0.045,
+        0.0765,
+        0.0035
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 108,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3",
+      "min": [
+        -0.035,
+        0.035,
+        -0.0065
+      ],
+      "max": [
+        0.035,
+        0.065,
+        -0.0045
+      ]
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3",
+      "min": [
+        -0.04,
+        0.0495,
+        -0.028
+      ],
+      "max": [
+        0.04,
+        0.0505,
+        0.012
+      ]
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -0.0275,
+        0.049,
+        -0.025
+      ],
+      "max": [
+        0.0275,
+        0.051000000000000004,
+        0.004999999999999999
+      ]
+    },
+    {
+      "bufferView": 11,
+      "componentType": 5123,
+      "count": 108,
+      "type": "SCALAR"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 384,
+      "byteLength": 288,
+      "target": 34963
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 96,
+      "target": 34962
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 96,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 2,
+      "byteOffset": 0,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 2,
+      "byteOffset": 288,
+      "byteLength": 216,
+      "target": 34963
+    },
+    {
+      "buffer": 3,
+      "byteOffset": 0,
+      "byteLength": 96,
+      "target": 34962
+    },
+    {
+      "buffer": 3,
+      "byteOffset": 96,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 4,
+      "byteOffset": 0,
+      "byteLength": 96,
+      "target": 34962
+    },
+    {
+      "buffer": 4,
+      "byteOffset": 96,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 5,
+      "byteOffset": 0,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 5,
+      "byteOffset": 288,
+      "byteLength": 216,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "data:application/octet-stream;base64,7FE4vc3MzDxvEgO77FE4Pc3MzDxvEgO77FE4PZqZmT1vEgO77FE4vZqZmT1vEgO77FE4vc3MzDxvEgM77FE4Pc3MzDxvEgM77FE4PZqZmT1vEgM77FE4vZqZmT1vEgM7exQuva5H4TxYObS7exQuPa5H4TxYObS7exQuPeF6lD1YObS7exQuveF6lD1YObS7exQuva5H4TwK1yO7exQuPa5H4TwK1yO7exQuPeF6lD0K1yO7exQuveF6lD0K1yO746UbPa5H4TxvEgO7MQgsPa5H4TxvEgO7MQgsPeF6lD1vEgO746UbPeF6lD1vEgO746UbPa5H4TxvEgM7MQgsPa5H4TxvEgM7MQgsPeF6lD1vEgM746UbPeF6lD1vEgM7MQgsva5H4TxvEgO746Ubva5H4TxvEgO746UbveF6lD1vEgO7MQgsveF6lD1vEgO7MQgsva5H4TxvEgM746Ubva5H4TxvEgM746UbveF6lD1vEgM7MQgsveF6lD1vEgM7AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAAGAAZABoAGAAaABsAHAAeAB0AHAAfAB4AGQAdAB4AGQAeABoAGwAaAB4AGwAeAB8AHAAdABkAHAAZABgAGwAfABwAGwAcABgA",
+      "byteLength": 672
+    },
+    {
+      "uri": "data:application/octet-stream;base64,CtcjvY/C9TxvEoO6CtcjPY/C9TxvEoO6CtcjPSlcjz1vEoO6CtcjvSlcjz1vEoO6CtcjvY/C9Tymm0Q7CtcjPY/C9Tymm0Q7CtcjPSlcjz2mm0Q7CtcjvSlcjz2mm0Q7AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAA",
+      "byteLength": 168
+    },
+    {
+      "uri": "data:application/octet-stream;base64,mpkZvbgeBT0K1yM7mpkZPbgeBT0K1yM7mpkZPXE9ij0K1yM7mpkZvXE9ij0K1yM7mpkZvbgeBT1CYGU7mpkZPbgeBT1CYGU7mpkZPXE9ij1CYGU7mpkZvXE9ij1CYGU77FE4vSuHlj1vEgO77FE4PSuHlj1vEgO77FE4PQisnD1vEgO77FE4vQisnD1vEgO77FE4vSuHlj1vEgM77FE4PSuHlj1vEgM77FE4PQisnD1vEgM77FE4vQisnD1vEgM77FE4vRKDwDxvEgO77FE4PRKDwDxvEgO77FE4PYcW2TxvEgO77FE4vYcW2TxvEgO77FE4vRKDwDxvEgM77FE4PRKDwDxvEgM77FE4PYcW2TxvEgM77FE4vYcW2TxvEgM7AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAA",
+      "byteLength": 504
+    },
+    {
+      "uri": "data:application/octet-stream;base64,KVwPvSlcDz30/dS7KVwPPSlcDz30/dS7KVwPPbgehT30/dS7KVwPvbgehT30/dS7KVwPvSlcDz28dJO7KVwPPSlcDz28dJO7KVwPPbgehT28dJO7KVwPvbgehT28dJO7AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAA",
+      "byteLength": 168
+    },
+    {
+      "uri": "data:application/octet-stream;base64,CtcjvYPASj1CYOW8CtcjPYPASj1CYOW8CtcjPRfZTj1CYOW8CtcjvRfZTj1CYOW8CtcjvYPASj2mm0Q8CtcjPYPASj2mm0Q8CtcjPRfZTj2mm0Q8CtcjvRfZTj2mm0Q8AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAA",
+      "byteLength": 168
+    },
+    {
+      "uri": "data:application/octet-stream;base64,j8J1vDm0SD3NzMy8j8J1PDm0SD3NzMy8j8J1PGDlUD3NzMy8j8J1vGDlUD3NzMy8j8J1vDm0SD0K16M7j8J1PDm0SD0K16M7j8J1PGDlUD0K16M7j8J1vGDlUD0K16M7rkfhvDm0SD0pXI+8zcxMvDm0SD0pXI+8zcxMvGDlUD0pXI+8rkfhvGDlUD0pXI+8rkfhvDm0SD0K1yO7zcxMvDm0SD0K1yO7zcxMvGDlUD0K1yO7rkfhvGDlUD0K1yO7zcxMPDm0SD0pXI+8rkfhPDm0SD0pXI+8rkfhPGDlUD0pXI+8zcxMPGDlUD0pXI+8zcxMPDm0SD0K1yO7rkfhPDm0SD0K1yO7rkfhPGDlUD0K1yO7zcxMPGDlUD0K1yO7AAABAAIAAAACAAMABAAGAAUABAAHAAYAAQAFAAYAAQAGAAIAAwACAAYAAwAGAAcABAAFAAEABAABAAAAAwAHAAQAAwAEAAAACAAJAAoACAAKAAsADAAOAA0ADAAPAA4ACQANAA4ACQAOAAoACwAKAA4ACwAOAA8ADAANAAkADAAJAAgACwAPAAwACwAMAAgAEAARABIAEAASABMAFAAWABUAFAAXABYAEQAVABYAEQAWABIAEwASABYAEwAWABcAFAAVABEAFAARABAAEwAXABQAEwAUABAA",
+      "byteLength": 504
+    }
+  ]
+}

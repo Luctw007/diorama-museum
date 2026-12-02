@@ -1,0 +1,209 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "qbert-arcade",
+    "name": {
+      "zh": "Q*bert 街机框体",
+      "en": "Q*bert Arcade Cabinet"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1982 年 Gottlieb 推出的街机框体，玩家以 4 向斜向摇杆操控橙色主角在等距视角的金字塔方块间对角跳跃、逐块踩色，躲避 Coily 紫蛇等敌怪，是街机黄金时代辨识度最高的等距视角跳跃经典。",
+    "category": "arcade",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Q*bert",
+        "url": "https://en.wikipedia.org/wiki/Q*bert",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: D. Gottlieb & Co.",
+        "url": "https://en.wikipedia.org/wiki/D._Gottlieb_%26_Co.",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ],
+    "intro": {
+      "zh": "Q*bert 街机框体是 Gottlieb 于 1982 年推出的等距视角跳跃经典，玩家以 4 向斜向摇杆操控橙色主角在等距视角的金字塔方块间对角跳跃，跳到每个方块上使其变色，跳满全部方块即可过关，同时躲避 Coily 紫蛇等敌怪的追击。它以「斜向摇杆 + 等距视角金字塔画面」的独特操作与题材著称，是街机黄金时代辨识度最高的跳跃类名作之一，也是被移植到众多家用平台的经典。",
+      "en": "The Q*bert arcade cabinet, released by Gottlieb in 1982, has players use a diagonal four-way joystick to hop an orange hero across an isometric pyramid of cubes, recoloring each block to clear the stage while dodging Coily the snake and other foes. Famous for its diagonal joystick and colorful isometric pyramid screen, it is one of the most recognizable jumping games of the golden age of arcade games."
+    },
+    "era": 1982,
+    "manufacturer": "Gottlieb"
+  },
+  "assemblies": [
+    {
+      "id": "cabinet",
+      "name": "框体",
+      "role": {
+        "zh": "Q*bert 街机框体，一台 1982 年 Gottlieb 推出的等距视角跳跃经典街机；在整机中，橙黄立式机箱统摄控制面板、投币门、CRT 显示器、斜向摇杆、启动键、主板与扬声器，是街机暗房区「等距视角跳跃」叙事线的核心展品。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": null,
+      "children": ["control_panel", "coin_door", "crt_display", "stick_diag", "button", "mainboard", "speaker"],
+      "components": [],
+      "annotations": ["cabinet_role", "arcade_history_flow", "high_score_flow"],
+      "mesh_ref": "assemblies/cabinet.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中承载斜向摇杆与 1P/2P 启动键，是玩家操控主角对角跳跃的输入区域。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "coin_door",
+      "name": "投币门",
+      "role": {
+        "zh": "投币门在整机中用于投入硬币，投币后游戏开始，是可开合的识别部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["coin_mechanism"],
+      "annotations": ["coin_door_role", "coin_mechanism_role", "coin_slot_role", "coin_culture_flow", "coin_insert_anim"],
+      "mesh_ref": "assemblies/coin_door.gltf"
+    },
+    {
+      "id": "crt_display",
+      "name": "CRT 显示器",
+      "role": {
+        "zh": "CRT 显示器在整机中显示等距视角金字塔画面，主角、方块与敌怪的画面在此呈现。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["crt_display_role", "pyramid_display_role", "pyramid_flow", "color_change_flow", "coily_flow", "rescue_disc_flow"],
+      "mesh_ref": "assemblies/crt_display.gltf"
+    },
+    {
+      "id": "stick_diag",
+      "name": "斜向摇杆",
+      "role": {
+        "zh": "斜向摇杆在整机中控制主角对角跳跃，是 Q*bert 框体区别于十字摇杆框体的标志性操作件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["stick_diag_role", "stick_ball_role", "diag_jump_flow", "stick_diag_swing_anim"],
+      "mesh_ref": "assemblies/stick_diag.gltf"
+    },
+    {
+      "id": "button",
+      "name": "启动键",
+      "role": {
+        "zh": "启动键在整机中用于 1P/2P 启动游戏，是玩家开始游戏的输入按键。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["button_role", "start_flow"],
+      "mesh_ref": "assemblies/button.gltf"
+    },
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中承载 Intel 8088 CPU、图形芯片与音源芯片，是框体运行游戏的计算核心。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["i8088_cpu", "graphics_ic", "sound_ic"],
+      "annotations": ["mainboard_role", "pcb_role", "cpu_graphics_flow"],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "speaker",
+      "name": "扬声器",
+      "role": {
+        "zh": "扬声器在整机中播放游戏音效与配乐，跳跃声、跌落声与语音由此输出。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["speaker_role", "sound_flow", "speech_flow"],
+      "mesh_ref": "assemblies/speaker.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "i8088_cpu",
+      "name": "Intel 8088 CPU",
+      "type": "ic",
+      "role": {"zh": "Intel 8088 CPU 在整机中执行游戏逻辑，是 Q*bert 框体的运算核心。"},
+      "assembly": "mainboard",
+      "annotations": ["i8088_cpu_role"]
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {"zh": "图形芯片在整机中绘制等距金字塔画面，呈现主角、方块与敌怪等角色形象。"},
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {"zh": "音源芯片在整机中生成游戏音效与配乐，跳跃与跌落声由此产生。"},
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    },
+    {
+      "id": "coin_mechanism",
+      "name": "投币机构",
+      "type": "mechanism",
+      "role": {"zh": "投币机构在整机中识别投入的硬币，触发游戏开始。"},
+      "assembly": "coin_door",
+      "annotations": ["coin_mechanism_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Q*bert 街机框体（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "crt_display_0", "surface": "crt_display", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "move_up_left": {"map": "keyboard", "key": "KEY_Q"},
+      "move_up_right": {"map": "keyboard", "key": "KEY_E"},
+      "move_down_left": {"map": "keyboard", "key": "KEY_Z"},
+      "move_down_right": {"map": "keyboard", "key": "KEY_C"}
+    }
+  }
+}

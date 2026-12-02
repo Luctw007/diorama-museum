@@ -1,0 +1,21 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "Defender 街机框体（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [
+    {"id": "crt_display_0", "surface": "crt_display", "type": "video", "format": "rgba8"},
+    {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+  ],
+  "input_map": {
+    "move_up": {"map": "keyboard", "key": "KEY_UP"},
+    "move_down": {"map": "keyboard", "key": "KEY_DOWN"},
+    "reverse": {"map": "keyboard", "key": "KEY_LCTRL"},
+    "thrust": {"map": "keyboard", "key": "KEY_LALT"},
+    "fire": {"map": "keyboard", "key": "KEY_SPACE"},
+    "smart_bomb": {"map": "keyboard", "key": "KEY_B"},
+    "hyperspace": {"map": "keyboard", "key": "KEY_H"}
+  }
+}

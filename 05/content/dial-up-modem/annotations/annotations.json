@@ -1,0 +1,214 @@
+{
+  "annotations": [
+    {
+      "id": "case_role",
+      "type": "role",
+      "target": "case",
+      "text": "机身外壳在整机中作为调制解调器的主体壳体，容纳电话线接口、指示灯面板、电源与数据开关以及主电路板，是整机的承重骨架与识别件。",
+      "sources": []
+    },
+    {
+      "id": "case_body_role",
+      "type": "role",
+      "target": "case",
+      "text": "外壳壳体在整机中构成调制解调器的金属与塑料机身，包覆内部电路并提供电磁屏蔽与结构支撑，方正扁平的外形是拨号调制解调器的标志性外观。",
+      "sources": []
+    },
+    {
+      "id": "rj11_jack_role",
+      "type": "role",
+      "target": "rj11_jack",
+      "text": "电话线接口在整机中位于机身后部，是接入电话线的 RJ11 标准插口，把拨号调制解调器连入公共电话网，是识别件。",
+      "sources": []
+    },
+    {
+      "id": "rj11_contact_role",
+      "type": "role",
+      "target": "rj11_jack",
+      "text": "金触点弹片在整机中位于 RJ11 插口内部，与电话线水晶头针脚接触导通，把电话线上的音频信号引入调制解调电路。",
+      "sources": []
+    },
+    {
+      "id": "led_panel_role",
+      "type": "role",
+      "target": "led_panel",
+      "text": "指示灯面板在整机中位于机身前面板，排列电源、载波与数据收发等状态指示灯，向用户直观显示连接与通信状态。",
+      "sources": []
+    },
+    {
+      "id": "led_lens_role",
+      "type": "role",
+      "target": "led_panel",
+      "text": "灯珠在整机中嵌于指示灯面板内，由发光二极管构成，随电源、载波与数据信号点亮或熄灭，是状态指示的核心元件。",
+      "sources": []
+    },
+    {
+      "id": "switch_role",
+      "type": "role",
+      "target": "switch",
+      "text": "电源与数据开关在整机中位于机身前面板或侧面，用于接通电源以及切换拨号挂断、数据与命令模式，是用户操作件。",
+      "sources": []
+    },
+    {
+      "id": "switch_knob_role",
+      "type": "role",
+      "target": "switch",
+      "text": "拨柄在整机中位于开关壳体上，用户拨动拨柄切换档位，改变开关内部触点通断，实现电源与工作模式的切换。",
+      "sources": []
+    },
+    {
+      "id": "pcb_role",
+      "type": "role",
+      "target": "pcb",
+      "text": "电路板在整机中承载调制解调芯片、RS-232 接口电路与电源电路，是信号调制解调与接口转换的核心载体。",
+      "sources": []
+    },
+    {
+      "id": "pcb_socket_role",
+      "type": "role",
+      "target": "pcb",
+      "text": "接口排座在整机中位于电路板边缘，用于与串行连接线对插，把调制解调器与主机的串行信号导通连接。",
+      "sources": []
+    },
+    {
+      "id": "base_role",
+      "type": "role",
+      "target": "base",
+      "text": "底座在整机中位于机身底部，承载外壳与电路并提供防滑支撑，使调制解调器平稳放置于桌面，是整机的底盖。",
+      "sources": []
+    },
+    {
+      "id": "base_pad_role",
+      "type": "role",
+      "target": "base",
+      "text": "防滑脚垫在整机中贴于底座四角，增大与桌面的摩擦，防止调制解调器滑动并缓冲震动。",
+      "sources": []
+    },
+    {
+      "id": "modem_chip_role",
+      "type": "role",
+      "target": "modem_chip",
+      "text": "调制解调芯片在整机中完成调制与解调，把数字数据转换为音频信号发出、并把收到的音频信号还原为数字数据，是核心元件。",
+      "sources": []
+    },
+    {
+      "id": "rs232_interface_role",
+      "type": "role",
+      "target": "rs232_interface",
+      "text": "RS-232 接口电路在整机中完成串口电平转换，把调制解调器的内部信号转换为 RS-232 串口电平与主机通信。",
+      "sources": []
+    },
+    {
+      "id": "indicator_led_role",
+      "type": "role",
+      "target": "indicator_led",
+      "text": "状态指示灯在整机中位于指示灯面板内，通过亮灭指示电源、载波与数据收发状态，帮助用户判断通信进程。",
+      "sources": []
+    },
+    {
+      "id": "power_supply_role",
+      "type": "role",
+      "target": "power_supply",
+      "text": "电源电路在整机中为调制解调芯片、RS-232 接口电路与指示灯供电，把外部电源转换为各电路所需的工作电压。",
+      "sources": []
+    },
+    {
+      "id": "dial_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "拨号流程：调制解调器摘机后向电话线发送拨号音，拨通远端号码并等待对方应答，完成握手后进入数据通信状态。",
+      "sources": []
+    },
+    {
+      "id": "rs232_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "串口接入：调制解调器经 RS-232 串口与主机相连，Apple II 须经扩展槽插入 SSC 串行卡挂接；接口信号仅清单级引用。",
+      "sources": []
+    },
+    {
+      "id": "power_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "供电流程：外部电源经电源电路转换后，分别给调制解调芯片、RS-232 接口电路与指示灯供电。",
+      "sources": []
+    },
+    {
+      "id": "assembly_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "结构装配：电话线接口、指示灯面板、电源与数据开关、电路板与底座以机身外壳为骨架装配成完整调制解调器。",
+      "sources": []
+    },
+    {
+      "id": "handshake_flow",
+      "type": "flow",
+      "target": "case",
+      "text": "握手时序：拨通后双方调制解调器交换载波与应答信号，确认通信参数后建立数据链路。",
+      "sources": []
+    },
+    {
+      "id": "line_flow",
+      "type": "flow",
+      "target": "rj11_jack",
+      "text": "电话线接入：电话线水晶头插入 RJ11 接口，金触点导通，把电话网音频信号引入调制解调电路。",
+      "sources": []
+    },
+    {
+      "id": "carrier_flow",
+      "type": "flow",
+      "target": "led_panel",
+      "text": "载波检测：调制解调器检测电话线上是否有载波信号，载波建立时对应指示灯点亮，提示链路连通。",
+      "sources": []
+    },
+    {
+      "id": "status_flow",
+      "type": "flow",
+      "target": "led_panel",
+      "text": "状态指示：电源、载波与数据收发指示灯随工作状态点亮或熄灭，直观反映调制解调器的运行进程。",
+      "sources": []
+    },
+    {
+      "id": "switch_flow",
+      "type": "flow",
+      "target": "switch",
+      "text": "开关切换：拨动电源开关接通电源，拨动数据模式开关在数据与命令模式间切换，改变调制解调器工作状态。",
+      "sources": []
+    },
+    {
+      "id": "data_flow",
+      "type": "flow",
+      "target": "pcb",
+      "text": "数据收发：调制解调芯片把数字数据调制为音频信号经电话线发出，并把接收到的音频信号解调还原为数字数据。",
+      "sources": []
+    },
+    {
+      "id": "modulation_flow",
+      "type": "flow",
+      "target": "pcb",
+      "text": "调制解调：发送端把二进制数据转换为音频频率信号，接收端把音频信号还原为二进制数据，完成双向数据通信。",
+      "sources": []
+    },
+    {
+      "id": "signal_flow",
+      "type": "flow",
+      "target": "pcb",
+      "text": "信号通路：调制解调芯片与 RS-232 接口电路协同，把主机数字信号与电话线音频信号相互转换，实现数据透明传输。",
+      "sources": []
+    },
+    {
+      "id": "led_blink_anim",
+      "type": "anim",
+      "target": "led_panel",
+      "text": "指示灯亮灭演示：数据收发时收发指示灯随信号节奏闪烁，演示调制解调器收发数据的状态指示；单次全程约 2 秒。",
+      "sources": []
+    },
+    {
+      "id": "switch_toggle_anim",
+      "type": "anim",
+      "target": "switch",
+      "text": "开关拨动演示：拨动电源与数据开关的拨柄，演示接通电源与切换数据、命令模式的操作；单次全程约 2 秒。",
+      "sources": []
+    }
+  ]
+}

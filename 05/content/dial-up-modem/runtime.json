@@ -1,0 +1,13 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "拨号调制解调器（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [],
+  "input_map": {
+    "power_toggle": { "map": "keyboard", "key": "KEY_P" },
+    "data_mode": { "map": "keyboard", "key": "KEY_M" }
+  }
+}

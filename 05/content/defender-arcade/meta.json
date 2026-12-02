@@ -1,0 +1,212 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "defender-arcade",
+    "name": {
+      "zh": "Defender 街机框体",
+      "en": "Defender Arcade Cabinet"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "1981 年 Williams 推出的街机框体，玩家以上下 2 向摇杆与反转、推进、开火、智能炸弹、超空间五键操控飞船，在横向卷轴地形上迎击敌机、救援宇航员，是街机黄金时代操作最复杂的高难度射击经典。",
+    "category": "arcade",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Defender (1981 video game)",
+        "url": "https://en.wikipedia.org/wiki/Defender_(1981_video_game)",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Williams Electronics",
+        "url": "https://en.wikipedia.org/wiki/Williams_Electronics",
+        "license": "cc",
+        "accessed_at": "2026-11-28"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-11-28"
+      }
+    ],
+    "intro": {
+      "zh": "Defender 街机框体是 Williams 于 1981 年推出的横向卷轴射击经典，玩家以上下 2 向摇杆控制飞船升降，再以反转、推进、开火、智能炸弹、超空间五个按键驾驭飞船，在横向卷动的地形上空迎击成群敌机、救援坠落的人形宇航员。它以「多键 + 上下 2 向摇杆」的复杂控台与极高难度著称，是街机黄金时代横向卷轴射击的标志性名作，也是被移植到众多家用平台的经典之一。",
+      "en": "The Defender arcade cabinet, released by Williams in 1981, has players steer a ship up and down with a two-way joystick and use five buttons - reverse, thrust, fire, smart bomb, and hyperspace - to battle waves of aliens over horizontally scrolling terrain and rescue falling astronauts. Famous for its complex multi-button plus two-way joystick controls and punishing difficulty, it is a landmark horizontal shooter of the golden age of arcade games."
+    },
+    "era": 1981,
+    "manufacturer": "Williams"
+  },
+  "assemblies": [
+    {
+      "id": "cabinet",
+      "name": "框体",
+      "role": {
+        "zh": "Defender 街机框体，一台 1981 年 Williams 推出的横向卷轴射击经典街机；在整机中，黑色立式机箱统摄控制面板、投币门、CRT 显示器、上下摇杆、按键组、主板与扬声器，是街机暗房区「横向卷轴射击」叙事线的核心展品。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": null,
+      "children": ["control_panel", "coin_door", "crt_display", "stick", "buttons", "mainboard", "speaker"],
+      "components": [],
+      "annotations": ["cabinet_role", "arcade_history_flow", "high_score_flow"],
+      "mesh_ref": "assemblies/cabinet.gltf"
+    },
+    {
+      "id": "control_panel",
+      "name": "控制面板",
+      "role": {
+        "zh": "控制面板在整机中承载上下 2 向摇杆与 5 键按键组，是玩家操控飞船升降与射击的输入区域。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["control_panel_role"],
+      "mesh_ref": "assemblies/control_panel.gltf"
+    },
+    {
+      "id": "coin_door",
+      "name": "投币门",
+      "role": {
+        "zh": "投币门在整机中用于投入硬币，投币后游戏开始，是可开合的识别部件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["coin_mechanism"],
+      "annotations": ["coin_door_role", "coin_mechanism_role", "coin_slot_role", "coin_culture_flow", "coin_insert_anim"],
+      "mesh_ref": "assemblies/coin_door.gltf"
+    },
+    {
+      "id": "crt_display",
+      "name": "CRT 显示器",
+      "role": {
+        "zh": "CRT 显示器在整机中显示横向卷轴游戏画面，地形、敌机与飞船的画面在此呈现。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["crt_display_role", "terrain_scroll_flow"],
+      "mesh_ref": "assemblies/crt_display.gltf"
+    },
+    {
+      "id": "stick",
+      "name": "上下摇杆",
+      "role": {
+        "zh": "上下摇杆在整机中控制飞船升降，是 Defender 框体区别于单摇杆框体的标志性操作件。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["stick_role", "stick_ball_role", "stick_move_flow", "stick_swing_anim"],
+      "mesh_ref": "assemblies/stick.gltf"
+    },
+    {
+      "id": "buttons",
+      "name": "按键组",
+      "role": {
+        "zh": "按键组在整机中提供反转、推进、开火、智能炸弹、超空间五个动作键，是玩家战斗的核心输入。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["buttons_role", "multi_key_role", "thrust_flow", "reverse_flow", "fire_flow", "smart_bomb_flow", "hyperspace_flow"],
+      "mesh_ref": "assemblies/buttons.gltf"
+    },
+    {
+      "id": "mainboard",
+      "name": "主板",
+      "role": {
+        "zh": "主板在整机中承载 Motorola 6809 CPU、图形芯片与音源芯片，是框体运行游戏的计算核心。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": ["m6809_cpu", "graphics_ic", "sound_ic"],
+      "annotations": ["mainboard_role", "pcb_role", "cpu_graphics_flow"],
+      "mesh_ref": "assemblies/mainboard.gltf"
+    },
+    {
+      "id": "speaker",
+      "name": "扬声器",
+      "role": {
+        "zh": "扬声器在整机中播放游戏音效与配乐，射击声、爆炸声与警报声由此输出。"
+      },
+      "transform": {"translation": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": [1.0, 1.0, 1.0]},
+      "parent": "cabinet",
+      "children": [],
+      "components": [],
+      "annotations": ["speaker_role", "sound_flow"],
+      "mesh_ref": "assemblies/speaker.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "m6809_cpu",
+      "name": "Motorola 6809 CPU",
+      "type": "ic",
+      "role": {"zh": "Motorola 6809 CPU 在整机中执行游戏逻辑，是 Defender 框体的运算核心。"},
+      "assembly": "mainboard",
+      "annotations": ["m6809_cpu_role"]
+    },
+    {
+      "id": "graphics_ic",
+      "name": "图形芯片",
+      "type": "ic",
+      "role": {"zh": "图形芯片在整机中绘制游戏画面，呈现飞船、敌机与地形等角色形象。"},
+      "assembly": "mainboard",
+      "annotations": ["graphics_ic_role"]
+    },
+    {
+      "id": "sound_ic",
+      "name": "音源芯片",
+      "type": "ic",
+      "role": {"zh": "音源芯片在整机中生成游戏音效与配乐，射击与爆炸声由此产生。"},
+      "assembly": "mainboard",
+      "annotations": ["sound_ic_role"]
+    },
+    {
+      "id": "coin_mechanism",
+      "name": "投币机构",
+      "type": "mechanism",
+      "role": {"zh": "投币机构在整机中识别投入的硬币，触发游戏开始。"},
+      "assembly": "coin_door",
+      "annotations": ["coin_mechanism_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "Defender 街机框体（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [
+      {"id": "crt_display_0", "surface": "crt_display", "type": "video", "format": "rgba8"},
+      {"id": "speaker_0", "surface": "speaker", "type": "audio", "format": "pcm16"}
+    ],
+    "input_map": {
+      "move_up": {"map": "keyboard", "key": "KEY_UP"},
+      "move_down": {"map": "keyboard", "key": "KEY_DOWN"},
+      "reverse": {"map": "keyboard", "key": "KEY_LCTRL"},
+      "thrust": {"map": "keyboard", "key": "KEY_LALT"},
+      "fire": {"map": "keyboard", "key": "KEY_SPACE"},
+      "smart_bomb": {"map": "keyboard", "key": "KEY_B"},
+      "hyperspace": {"map": "keyboard", "key": "KEY_H"}
+    }
+  }
+}

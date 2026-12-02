@@ -1,0 +1,217 @@
+{
+  "$schema": "../schema/device_spec.schema.json",
+  "meta": {
+    "id": "dial-up-modem",
+    "name": {
+      "zh": "调制解调器",
+      "en": "Dial-up Modem"
+    },
+    "spec_version": "0.2",
+    "version": "1.0.0",
+    "engine_min_version": "0.1.0",
+    "precision_level": "L2",
+    "authors": [
+      {
+        "name": "箱庭电子博物馆项目组",
+        "role": "author"
+      }
+    ],
+    "description": "通用拨号调制解调器，把计算机数字数据调制为电话线音频信号并解调还原，是 1970 年代个人电脑接入电话网络的典型通信外设。",
+    "category": "peripheral",
+    "sources": [
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Modem",
+        "url": "https://en.wikipedia.org/wiki/Modem",
+        "license": "cc",
+        "accessed_at": "2026-12-02"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Hayes Microcomputer Products",
+        "url": "https://en.wikipedia.org/wiki/Hayes_Microcomputer_Products",
+        "license": "cc",
+        "accessed_at": "2026-12-02"
+      },
+      {
+        "type": "documentation",
+        "title": "Wikipedia: Apple II",
+        "url": "https://en.wikipedia.org/wiki/Apple_II",
+        "license": "cc",
+        "accessed_at": "2026-12-02"
+      },
+      {
+        "type": "documentation",
+        "title": "Computer History Museum",
+        "url": "https://www.computerhistory.org/",
+        "license": "visual_reference_only",
+        "accessed_at": "2026-12-02"
+      }
+    ],
+    "intro": {
+      "zh": "拨号调制解调器是 1970 年代个人电脑接入电话网络的关键通信外设，它把计算机的数字数据调制为电话线可传输的音频信号，再在接收端解调还原，让相距遥远的两台电脑通过普通电话线交换信息。它把家庭与办公桌上的电脑连上了广袤的电话网络，是家庭互联网时代来临前最重要的通信桥梁之一。",
+      "en": "The dial-up modem was the key communications peripheral that connected 1970s personal computers to the telephone network, modulating digital data into audio tones carried over ordinary phone lines and demodulating them back at the receiving end, letting distant computers exchange information."
+    },
+    "era": 1977,
+    "manufacturer": "Hayes"
+  },
+  "assemblies": [
+    {
+      "id": "case",
+      "name": "机身外壳",
+      "role": {
+        "zh": "机身外壳在整机中作为调制解调器的主体壳体，容纳电话线接口、指示灯面板、电源与数据开关以及主电路板，是整机的承重骨架与识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": null,
+      "children": ["rj11_jack", "led_panel", "switch", "pcb", "base"],
+      "components": ["modem_chip", "rs232_interface", "indicator_led", "power_supply"],
+      "annotations": ["case_role", "case_body_role", "dial_flow", "rs232_flow", "power_flow", "assembly_flow", "handshake_flow"],
+      "mesh_ref": "assemblies/case.gltf"
+    },
+    {
+      "id": "rj11_jack",
+      "name": "电话线接口",
+      "role": {
+        "zh": "电话线接口在整机中位于机身后部，是接入电话线的 RJ11 标准插口，把拨号调制解调器连入公共电话网，是识别件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["rj11_jack_role", "rj11_contact_role", "line_flow"],
+      "mesh_ref": "assemblies/rj11_jack.gltf"
+    },
+    {
+      "id": "led_panel",
+      "name": "指示灯面板",
+      "role": {
+        "zh": "指示灯面板在整机中位于机身前面板，排列电源、载波与数据收发等状态指示灯，向用户直观显示连接与通信状态。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["led_panel_role", "led_lens_role", "carrier_flow", "status_flow", "led_blink_anim"],
+      "mesh_ref": "assemblies/led_panel.gltf"
+    },
+    {
+      "id": "switch",
+      "name": "电源与数据开关",
+      "role": {
+        "zh": "电源与数据开关在整机中位于机身前面板或侧面，用于接通电源以及切换拨号挂断、数据与命令模式，是用户操作件。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["switch_role", "switch_knob_role", "switch_flow", "switch_toggle_anim"],
+      "mesh_ref": "assemblies/switch.gltf"
+    },
+    {
+      "id": "pcb",
+      "name": "电路板",
+      "role": {
+        "zh": "电路板在整机中承载调制解调芯片、RS-232 接口电路与电源电路，是信号调制解调与接口转换的核心载体。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["pcb_role", "pcb_socket_role", "data_flow", "modulation_flow", "signal_flow"],
+      "mesh_ref": "assemblies/pcb.gltf"
+    },
+    {
+      "id": "base",
+      "name": "底座",
+      "role": {
+        "zh": "底座在整机中位于机身底部，承载外壳与电路并提供防滑支撑，使调制解调器平稳放置于桌面，是整机的底盖。"
+      },
+      "transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0, 1.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "parent": "case",
+      "children": [],
+      "components": [],
+      "annotations": ["base_role", "base_pad_role"],
+      "mesh_ref": "assemblies/base.gltf"
+    }
+  ],
+  "components": [
+    {
+      "id": "modem_chip",
+      "name": "调制解调芯片",
+      "type": "ic",
+      "role": {
+        "zh": "调制解调芯片在整机中完成调制与解调，把数字数据转换为音频信号发出、并把收到的音频信号还原为数字数据，是核心元件。"
+      },
+      "assembly": "case",
+      "annotations": ["modem_chip_role"]
+    },
+    {
+      "id": "rs232_interface",
+      "name": "RS-232 接口电路",
+      "type": "ic",
+      "role": {
+        "zh": "RS-232 接口电路在整机中完成串口电平转换，把调制解调器的内部信号转换为 RS-232 串口电平与主机通信。"
+      },
+      "assembly": "case",
+      "annotations": ["rs232_interface_role"]
+    },
+    {
+      "id": "indicator_led",
+      "name": "状态指示灯",
+      "type": "led",
+      "role": {
+        "zh": "状态指示灯在整机中位于指示灯面板内，通过亮灭指示电源、载波与数据收发状态，帮助用户判断通信进程。"
+      },
+      "assembly": "case",
+      "annotations": ["indicator_led_role"]
+    },
+    {
+      "id": "power_supply",
+      "name": "电源电路",
+      "type": "ic",
+      "role": {
+        "zh": "电源电路在整机中为调制解调芯片、RS-232 接口电路与指示灯供电，把外部电源转换为各电路所需的工作电压。"
+      },
+      "assembly": "case",
+      "annotations": ["power_supply_role"]
+    }
+  ],
+  "runtime": {
+    "emulator": "none",
+    "version": "1.0.0",
+    "system": "拨号调制解调器（静态展示）",
+    "media_hint": "none",
+    "bios_required": false,
+    "bios_guide_url": null,
+    "output_sinks": [],
+    "input_map": {
+      "power_toggle": { "map": "keyboard", "key": "KEY_P" },
+      "data_mode": { "map": "keyboard", "key": "KEY_M" }
+    }
+  }
+}

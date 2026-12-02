@@ -1,0 +1,34 @@
+{
+  "emulator": "none",
+  "version": "1.0.0",
+  "system": "Game & Watch（静态展示）",
+  "media_hint": "none",
+  "bios_required": false,
+  "bios_guide_url": null,
+  "output_sinks": [
+    {
+      "id": "handheld_lcd_0",
+      "surface": "handheld_lcd",
+      "type": "video",
+      "format": "rgba8"
+    }
+  ],
+  "input_map": {
+    "move_left": {
+      "map": "keyboard",
+      "key": "KEY_LEFT"
+    },
+    "move_right": {
+      "map": "keyboard",
+      "key": "KEY_RIGHT"
+    },
+    "action_a": {
+      "map": "keyboard",
+      "key": "KEY_A"
+    },
+    "action_b": {
+      "map": "keyboard",
+      "key": "KEY_B"
+    }
+  }
+}
